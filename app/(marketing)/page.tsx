@@ -1,51 +1,28 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { TradePreview } from "@/components/marketing/trade-preview";
+import { BookingWindow } from "@/components/booking-window";
+import { LiveDay } from "@/components/marketing/live-day";
 import { buttonVariants } from "@/components/ui/button";
 import { CATEGORIES, CATEGORY_PRESETS } from "@/convex/lib/categories";
 import { DEFAULT_RULES } from "@/convex/lib/rules";
-import { formatMinutes } from "@/lib/format";
+import { cn } from "@/lib/utils";
 
 export default function Home() {
   return (
-    <main className="flex-1">
+    <main className="flex-1 overflow-x-clip">
       <Hero />
       <Wording />
       <Rules />
+      <Setup />
     </main>
   );
 }
 
-function Hero() {
-  return (
-    <section className="relative overflow-hidden">
-      <div
-        aria-hidden
-        className="hour-rulings pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 mask-b-from-60% mask-l-from-60% lg:block"
-      />
-      <div className="relative mx-auto grid w-full max-w-6xl gap-12 px-5 pt-14 pb-20 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-16 lg:pt-20 lg:pb-28">
-        <div className="flex flex-col items-start gap-6">
-          <h1 className="max-w-[12ch] text-5xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl">
-            Booking that speaks your trade
-          </h1>
-          <p className="max-w-[44ch] text-lg leading-relaxed text-pretty text-muted-foreground">
-            Barbers take appointments. Consultants take meetings. Pick your
-            kind of business and Frontdesk starts with the right words,
-            services and look. Then change anything you like.
-          </p>
-          <SetUpLink />
-        </div>
-        <TradePreview />
-      </div>
-    </section>
-  );
-}
-
-function SetUpLink() {
+function SetUpLink({ className }: { className?: string }) {
   return (
     <Link
       href="/dashboard"
-      className={buttonVariants({ size: "lg", className: "group self-start" })}
+      className={cn(buttonVariants({ size: "lg" }), "group self-start", className)}
     >
       Set up your business
       <ArrowRight
@@ -56,99 +33,133 @@ function SetUpLink() {
   );
 }
 
+function Hero() {
+  return (
+    <section className="mx-auto w-full max-w-7xl px-4 pt-12 sm:px-6 lg:pt-16">
+      <div className="mb-10 grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-16">
+        <h1 className="text-5xl leading-[1.02] font-semibold tracking-tighter text-balance sm:text-7xl">
+          Booking that speaks your trade
+        </h1>
+        <div className="flex flex-col gap-6">
+          <p className="text-lg leading-relaxed text-pretty text-muted-foreground">
+            Barbers take appointments. Consultants take meetings. Frontdesk
+            starts with the right words, services and look for your business.
+          </p>
+          <SetUpLink />
+        </div>
+      </div>
+      <LiveDay />
+    </section>
+  );
+}
+
 function Wording() {
   return (
+    <section className="mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:py-32">
+      <div className="reveal mb-10 grid gap-4 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-16">
+        <h2 className="text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">
+          Same schedule underneath, your words on top
+        </h2>
+        <p className="leading-relaxed text-pretty text-muted-foreground">
+          Each kind of business starts with its own vocabulary. Rename any of it
+          in settings, and it changes everywhere.
+        </p>
+      </div>
+      <ul className="border-t border-border-strong">
+        {CATEGORIES.map((category) => {
+          const { label, terms } = CATEGORY_PRESETS[category];
+          return (
+            <li
+              key={category}
+              className="reveal flex flex-col gap-1 border-b py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
+            >
+              <p className="text-2xl tracking-tight text-muted-foreground sm:text-3xl">
+                Your{" "}
+                <span className="font-semibold text-foreground">
+                  {terms.booking.toLowerCase()}
+                </span>{" "}
+                with your{" "}
+                <span className="font-semibold text-primary">
+                  {terms.staff.toLowerCase()}
+                </span>
+              </p>
+              <p className="shrink-0 text-sm text-muted-foreground">{label}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+function Rules() {
+  return (
     <section className="border-y bg-card">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-20 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-        <div className="flex flex-col gap-4">
-          <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-            One system, your vocabulary
+      <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[1fr_1.5fr] lg:items-center lg:gap-16 lg:py-32">
+        <div className="reveal flex flex-col gap-4">
+          <h2 className="text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">
+            You decide when the desk is open
           </h2>
-          <p className="max-w-[40ch] leading-relaxed text-pretty text-muted-foreground">
-            Every business runs on the same schedule underneath. What changes is
-            what you call things, and you can rename all of it in settings.
+          <p className="leading-relaxed text-pretty text-muted-foreground">
+            Nobody books the slot that starts in five minutes, or one next
+            year. These are the starting rules, and each is a single setting.
           </p>
         </div>
-        <table className="w-full text-left">
-          <thead className="text-sm text-muted-foreground">
-            <tr className="border-b border-border-strong">
-              <th scope="col" className="py-3 pr-4 font-medium">
-                Business
-              </th>
-              <th scope="col" className="py-3 pr-4 font-medium">
-                Your people
-              </th>
-              <th scope="col" className="py-3 font-medium">
-                A visit
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {CATEGORIES.map((category) => {
-              const { label, terms } = CATEGORY_PRESETS[category];
-              return (
-                <tr key={category} className="border-b last:border-b-0">
-                  <th scope="row" className="py-4 pr-4 font-medium">
-                    {label}
-                  </th>
-                  <td className="py-4 pr-4 text-muted-foreground">
-                    {terms.staffPlural}
-                  </td>
-                  <td className="py-4 text-muted-foreground">
-                    {terms.booking}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+        <div className="reveal rounded-3xl border bg-background p-5 sm:p-8">
+          <BookingWindow rules={DEFAULT_RULES} />
+        </div>
       </div>
     </section>
   );
 }
 
-const RULES = [
+const QUESTIONS = [
   {
-    value: formatMinutes(DEFAULT_RULES.minNoticeMin),
-    text: "of notice before a visit, so nobody books the slot starting now.",
+    title: "What kind of business is it?",
+    text: "Your words, services and look start from the answer.",
   },
   {
-    value: `${DEFAULT_RULES.maxAdvanceDays} days`,
-    text: "ahead is as far as customers can book.",
+    title: "What's it called?",
+    text: "You get a web address to share, checked as you type.",
   },
   {
-    value: formatMinutes(DEFAULT_RULES.slotStepMin),
-    text: "between the start times customers can pick.",
+    title: "Where do you work?",
+    text: "Sets the timezone and currency for every booking.",
   },
 ];
 
-function Rules() {
+function Setup() {
   return (
-    <section className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-5 py-20 sm:px-6">
-      <div className="flex flex-col gap-4">
-        <h2 className="max-w-[20ch] text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-          You decide when the desk is open
-        </h2>
-        <p className="max-w-[52ch] leading-relaxed text-pretty text-muted-foreground">
-          These are the starting rules. Each one is a single setting.
-        </p>
+    <section className="mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:py-32">
+      <div className="stage grid gap-12 rounded-3xl p-6 sm:p-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16 lg:p-16">
+        <div className="flex flex-col gap-8">
+          <h2 className="text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">
+            Three questions and you&apos;re set up
+          </h2>
+          <SetUpLink className="bg-white text-stage hover:bg-white/90 focus-visible:ring-white/60" />
+        </div>
+        <ol className="flex flex-col gap-3">
+          {QUESTIONS.map(({ title, text }, index) => (
+            <li
+              key={title}
+              className="flex gap-5 rounded-2xl bg-card p-5 text-card-foreground sm:p-6"
+            >
+              <span
+                aria-hidden
+                className="text-2xl font-semibold text-primary tabular-nums"
+              >
+                {index + 1}
+              </span>
+              <div>
+                <h3 className="text-lg font-semibold tracking-tight">
+                  {title}
+                </h3>
+                <p className="mt-1 text-pretty text-muted-foreground">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
-      <ul className="grid gap-4 md:grid-cols-3">
-        {RULES.map(({ value, text }) => (
-          <li
-            key={value}
-            className="flex flex-col gap-2 rounded-2xl border bg-card p-6"
-          >
-            <span className="text-3xl font-semibold tracking-tight">
-              {value}
-            </span>
-            <span className="leading-relaxed text-muted-foreground">
-              {text}
-            </span>
-          </li>
-        ))}
-      </ul>
-      <SetUpLink />
     </section>
   );
 }

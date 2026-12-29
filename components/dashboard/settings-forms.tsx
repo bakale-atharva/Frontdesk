@@ -3,6 +3,7 @@
 import { useMutation } from "convex/react";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { toast } from "sonner";
+import { BookingWindow } from "@/components/booking-window";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
@@ -27,9 +28,9 @@ import { formatMinutes } from "@/lib/format";
 export function SettingsForms() {
   const { isAdmin } = useWorkspace();
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col gap-6">
       {!isAdmin && (
-        <Alert className="mb-8">
+        <Alert>
           <AlertDescription>
             You can view these settings. Only an admin can change them.
           </AlertDescription>
@@ -53,9 +54,9 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section className="grid gap-6 border-t py-8 md:grid-cols-[15rem_1fr] md:gap-10">
+    <section className="grid gap-6 rounded-3xl border bg-card p-6 sm:p-8 lg:grid-cols-[1fr_1.8fr] lg:gap-12">
       <div className="flex flex-col gap-1.5">
-        <h2 className="font-semibold">{title}</h2>
+        <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
         <p className="text-sm text-pretty text-muted-foreground">
           {description}
         </p>
@@ -198,13 +199,15 @@ function DetailsSection() {
               : "Available. Links to your old address will stop working."
           }
         />
-        <LocaleFields
-          timezone={timezone}
-          currency={currency}
-          onTimezoneChange={setTimezone}
-          onCurrencyChange={setCurrency}
-          disabled={!isAdmin}
-        />
+        <div className="grid gap-5 sm:grid-cols-2">
+          <LocaleFields
+            timezone={timezone}
+            currency={currency}
+            onTimezoneChange={setTimezone}
+            onCurrencyChange={setCurrency}
+            disabled={!isAdmin}
+          />
+        </div>
       </SaveForm>
     </Section>
   );
@@ -232,6 +235,16 @@ function TermsSection() {
         canSave={TERM_FIELDS.every(({ key }) => terms[key].trim() !== "")}
         onSave={() => updateTerms({ terms })}
       >
+        <p className="rounded-2xl bg-muted px-5 py-4 text-xl tracking-tight break-words text-muted-foreground">
+          Your{" "}
+          <span className="font-semibold text-foreground">
+            {terms.booking.toLowerCase()}
+          </span>{" "}
+          with your{" "}
+          <span className="font-semibold text-primary">
+            {terms.staff.toLowerCase()}
+          </span>
+        </p>
         <div className="grid gap-5 sm:grid-cols-2">
           {TERM_FIELDS.map(({ key, label }) => (
             <Field key={key}>
@@ -307,29 +320,32 @@ function RulesSection() {
         dirty={RULE_FIELDS.some(({ key }) => rules[key] !== business.rules[key])}
         onSave={() => updateRules({ rules })}
       >
-        {RULE_FIELDS.map(({ key, label, description, options, format }) => (
-          <Field key={key}>
-            <FieldLabel htmlFor={key}>{label}</FieldLabel>
-            <NativeSelect
-              id={key}
-              className="w-full"
-              value={rules[key]}
-              disabled={!isAdmin}
-              onChange={(event) =>
-                setRules({ ...rules, [key]: Number(event.target.value) })
-              }
-            >
-              {[...new Set([...options, business.rules[key]])]
-                .sort((a, b) => a - b)
-                .map((value) => (
-                  <NativeSelectOption key={value} value={value}>
-                    {format(value)}
-                  </NativeSelectOption>
-                ))}
-            </NativeSelect>
-            <FieldDescription>{description}</FieldDescription>
-          </Field>
-        ))}
+        <BookingWindow rules={rules} />
+        <div className="grid gap-5 sm:grid-cols-2">
+          {RULE_FIELDS.map(({ key, label, description, options, format }) => (
+            <Field key={key}>
+              <FieldLabel htmlFor={key}>{label}</FieldLabel>
+              <NativeSelect
+                id={key}
+                className="w-full"
+                value={rules[key]}
+                disabled={!isAdmin}
+                onChange={(event) =>
+                  setRules({ ...rules, [key]: Number(event.target.value) })
+                }
+              >
+                {[...new Set([...options, business.rules[key]])]
+                  .sort((a, b) => a - b)
+                  .map((value) => (
+                    <NativeSelectOption key={value} value={value}>
+                      {format(value)}
+                    </NativeSelectOption>
+                  ))}
+              </NativeSelect>
+              <FieldDescription>{description}</FieldDescription>
+            </Field>
+          ))}
+        </div>
       </SaveForm>
     </Section>
   );

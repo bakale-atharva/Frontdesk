@@ -8,7 +8,7 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
   return (
     <>
       <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-6">
+        <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <Logo />
           <div className="flex h-9 items-center gap-2">
             <Suspense>
@@ -32,7 +32,7 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
       </header>
       {children}
       <footer className="border-t">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-8 sm:px-6">
+        <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-4 py-8 sm:px-6">
           <Logo />
           <p className="text-sm text-muted-foreground">
             A portfolio project. Businesses shown here are examples.

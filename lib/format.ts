@@ -9,3 +9,9 @@ export function formatMinutes(minutes: number): string {
         : [minutes, "minute"];
   return `${amount} ${unit}${amount === 1 ? "" : "s"}`;
 }
+
+/** Minutes after midnight on a 24-hour clock: 630 → "10:30". */
+export function formatTime(minutes: number): string {
+  const pad = (value: number) => String(value).padStart(2, "0");
+  return `${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`;
+}

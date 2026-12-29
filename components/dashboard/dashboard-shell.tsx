@@ -31,18 +31,20 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   return (
     <SidebarProvider>
       <Sidebar>
-        <SidebarHeader className="px-4 pt-5 pb-3">
+        <SidebarHeader className="gap-5 px-4 pt-5 pb-3">
           <Logo href="/dashboard" />
+          <div className="flex min-h-11 items-center rounded-2xl border bg-background px-1.5">
+            <OrganizationSwitcher
+              hidePersonal
+              afterSelectOrganizationUrl="/dashboard"
+              afterCreateOrganizationUrl="/onboarding"
+            />
+          </div>
         </SidebarHeader>
         <SidebarContent>
           <Navigation />
         </SidebarContent>
-        <SidebarFooter className="p-3">
-          <OrganizationSwitcher
-            hidePersonal
-            afterSelectOrganizationUrl="/dashboard"
-            afterCreateOrganizationUrl="/onboarding"
-          />
+        <SidebarFooter className="border-t p-4">
           <UserButton showName />
         </SidebarFooter>
       </Sidebar>
@@ -51,7 +53,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           <SidebarTrigger className="size-10" />
           <Logo href="/dashboard" />
         </div>
-        <div className="flex w-full max-w-4xl flex-1 flex-col gap-8 p-5 md:p-10">
+        <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
           {children}
         </div>
       </SidebarInset>
