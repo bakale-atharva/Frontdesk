@@ -89,7 +89,7 @@ export function Notice({
   children: ReactNode;
 }) {
   return (
-    <div className="mx-auto flex w-full max-w-md flex-1 flex-col items-start justify-center gap-4 px-5 py-16 text-muted-foreground">
+    <div className="mx-auto flex w-full max-w-md flex-1 flex-col items-start justify-center gap-6 px-5 py-20 text-muted-foreground">
       <h1 className="text-2xl font-semibold tracking-tight text-foreground">
         {title}
       </h1>

@@ -25,8 +25,8 @@ function DashboardSkeleton() {
   return (
     <div aria-busy="true" aria-label="Loading" className="flex min-h-svh flex-1">
       <div className="hidden w-64 border-r bg-sidebar md:block" />
-      <div className="flex flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
-        <Skeleton className="h-96 w-full rounded-3xl" />
+      <div className="flex flex-1 flex-col gap-8 px-4 py-6 sm:p-8 lg:gap-10 lg:p-12">
+        <Skeleton className="h-[28.5rem] w-full rounded-3xl" />
         <Skeleton className="h-56 w-full rounded-3xl" />
       </div>
     </div>

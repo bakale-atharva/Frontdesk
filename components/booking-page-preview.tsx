@@ -68,7 +68,7 @@ export function BookingPagePreview({
     <div
       inert={!interaction}
       aria-hidden={!interaction || undefined}
-      className="flex w-full min-w-0 flex-col gap-5 p-5 text-left shadow-2xl shadow-black/25 sm:p-6"
+      className="flex w-full min-w-0 flex-col gap-7 p-6 text-left shadow-2xl shadow-black/25 sm:p-8"
       style={{
         background: dark ? "#171614" : "#ffffff",
         color: dark ? "#f4f2ee" : "#1b1b1b",
@@ -78,7 +78,7 @@ export function BookingPagePreview({
     >
       <div>
         <p className="text-2xl font-semibold break-words">{name}</p>
-        <p className="mt-0.5 text-sm opacity-75">
+        <p className="mt-1.5 text-sm opacity-75">
           Any {terms.staff.toLowerCase()}
         </p>
       </div>
@@ -89,7 +89,7 @@ export function BookingPagePreview({
             type="button"
             aria-pressed={index === service}
             onClick={() => interaction?.onService(index)}
-            className="flex min-h-12 cursor-pointer items-center gap-3 border-t text-left outline-current focus-visible:outline-2"
+            className="flex min-h-14 cursor-pointer items-center gap-4 border-t text-left outline-current focus-visible:outline-2"
             style={{ borderColor: line }}
           >
             <span
@@ -110,7 +110,7 @@ export function BookingPagePreview({
       <div
         role="group"
         aria-label="Start time"
-        className="grid grid-cols-3 gap-2"
+        className="grid grid-cols-3 gap-2.5"
       >
         {(interaction?.times ?? EXAMPLE_TIMES).map(({ startMin, taken }) => {
           const picked = startMin === time;
@@ -123,7 +123,7 @@ export function BookingPagePreview({
               aria-pressed={picked}
               aria-label={taken ? `${label}, taken` : undefined}
               onClick={() => interaction?.onTime(startMin)}
-              className="h-10 cursor-pointer border text-sm font-medium tabular-nums outline-offset-2 outline-current transition-colors focus-visible:outline-2 disabled:cursor-not-allowed disabled:line-through disabled:opacity-45"
+              className="h-11 cursor-pointer border text-sm font-medium tabular-nums outline-offset-2 outline-current transition-colors focus-visible:outline-2 disabled:cursor-not-allowed disabled:line-through disabled:opacity-45"
               style={{
                 borderRadius: radius,
                 borderColor: picked ? theme.brand : line,
@@ -140,7 +140,7 @@ export function BookingPagePreview({
         type="button"
         disabled={time === null}
         onClick={interaction?.onBook}
-        className="min-h-12 cursor-pointer px-5 py-2.5 text-sm font-semibold outline-offset-2 outline-current transition-opacity focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-60"
+        className="min-h-13 cursor-pointer px-5 py-3 text-sm font-semibold outline-offset-2 outline-current transition-opacity focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-60"
         style={{ ...brand, borderRadius: radius }}
       >
         {time === null
@@ -148,7 +148,7 @@ export function BookingPagePreview({
           : `Book ${services[service].name} at ${formatTime(time)}`}
       </button>
       {interaction && (
-        <p aria-live="polite" className="-mt-2 min-h-5 text-sm opacity-85">
+        <p aria-live="polite" className="-mt-3 -mb-2 min-h-5 text-sm opacity-85">
           {interaction.message}
         </p>
       )}

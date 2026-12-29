@@ -1,7 +1,7 @@
 import { formatTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
-const HOUR_REM = 3.5;
+const HOUR_REM = 4.5;
 
 export type BoardBooking = {
   id: string;
@@ -32,8 +32,8 @@ export function ScheduleBoard({
   const rem = (minutes: number) => `${(minutes / 60) * HOUR_REM}rem`;
 
   return (
-    <div className="grid min-w-0 grid-cols-[3rem_1fr]">
-      <div className="pt-10" aria-hidden>
+    <div className="grid min-w-0 grid-cols-[3rem_1fr] sm:grid-cols-[4rem_1fr]">
+      <div className="pt-12" aria-hidden>
         {hours.map((hour) => (
           <div
             key={hour}
@@ -50,7 +50,7 @@ export function ScheduleBoard({
       >
         {staff.map((person, column) => (
           <div key={person} className="min-w-0 border-l">
-            <p className="flex h-10 items-center truncate px-2.5 text-sm font-medium">
+            <p className="h-12 truncate px-2 pt-2.5 sm:px-4 text-sm font-medium">
               {person}
             </p>
             <ul
@@ -69,14 +69,15 @@ export function ScheduleBoard({
                   <li
                     key={booking.id}
                     className={cn(
-                      "absolute inset-x-1 overflow-hidden rounded-md px-2 py-0.5 text-xs leading-tight font-medium transition-colors duration-700",
+                      "absolute inset-x-0.5 flex flex-col overflow-hidden rounded-lg px-1.5 text-xs leading-tight font-medium transition-colors duration-700 sm:inset-x-1.5 sm:px-3",
+                      booking.durationMin >= 45 ? "gap-0.5 py-2" : "justify-center",
                       booking.fresh
                         ? "animate-booking-land bg-primary text-primary-foreground"
-                        : "bg-accent text-accent-foreground",
+                        : "bg-[color-mix(in_oklch,var(--primary)_12%,var(--card))] text-accent-foreground",
                     )}
                     style={{
-                      top: `calc(${rem(booking.startMin - startMin)} + 1px)`,
-                      height: `calc(${rem(booking.durationMin)} - 3px)`,
+                      top: `calc(${rem(booking.startMin - startMin)} + 2px)`,
+                      height: `calc(${rem(booking.durationMin)} - 5px)`,
                     }}
                   >
                     <span className="block truncate">{booking.title}</span>

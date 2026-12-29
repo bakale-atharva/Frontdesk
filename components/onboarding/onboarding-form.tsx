@@ -83,10 +83,10 @@ export function OnboardingForm({ suggestedName }: { suggestedName: string }) {
     <div className="grid flex-1 gap-6 lg:grid-cols-[1.2fr_1fr]">
       <form
         onSubmit={handleSubmit}
-        className="flex w-full max-w-2xl flex-col gap-8 py-6 lg:justify-self-center lg:px-6 lg:py-16"
+        className="flex w-full max-w-2xl flex-col gap-12 py-10 lg:justify-self-center lg:px-10 lg:py-14"
       >
-        <div className="flex flex-col gap-2">
-          <div aria-hidden className="mb-4 flex gap-1.5">
+        <div className="flex flex-col gap-3">
+          <div aria-hidden className="mb-8 flex gap-2">
             {TITLES.map((title, index) => (
               <span
                 key={title}
@@ -111,15 +111,15 @@ export function OnboardingForm({ suggestedName }: { suggestedName: string }) {
 
         {step === 0 && (
           <fieldset>
-            <legend className="mb-4 text-muted-foreground">
+            <legend className="mb-8 leading-relaxed text-pretty text-muted-foreground">
               This sets your starting words, services and look. You can change all
               of it later.
             </legend>
-            <div className="grid gap-2 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2">
               {CATEGORIES.map((option) => (
                 <label
                   key={option}
-                  className="flex cursor-pointer flex-col gap-0.5 rounded-2xl border bg-card px-5 py-4 transition-colors hover:border-border-strong has-checked:border-primary has-checked:bg-accent has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
+                  className="flex cursor-pointer flex-col gap-1.5 rounded-2xl border bg-card px-6 py-5 transition-colors hover:border-border-strong has-checked:border-primary has-checked:bg-accent has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
                 >
                   <input
                     type="radio"
@@ -200,8 +200,8 @@ export function OnboardingForm({ suggestedName }: { suggestedName: string }) {
           </Button>
         </div>
       </form>
-      <div className="stage hidden flex-col justify-center gap-4 rounded-3xl p-8 lg:flex xl:p-12">
-        <p className="text-sm font-medium">Preview with sample services</p>
+      <div className="stage hidden flex-col justify-center gap-5 rounded-3xl p-10 lg:flex xl:p-16">
+        <p className="w-full max-w-md self-center text-sm font-medium">Preview with sample services</p>
         <div key={category} className="animate-swap-in w-full max-w-md self-center">
           <BookingPagePreview
             name={name.trim() || "Your business"}

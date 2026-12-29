@@ -5,21 +5,21 @@ import { formatMinutes } from "@/lib/format";
 export function BookingWindow({ rules }: { rules: BookingRules }) {
   const { minNoticeMin, maxAdvanceDays, slotStepMin, changeCutoffMin } = rules;
   return (
-    <div className="flex flex-col gap-4">
-      <ol className="flex gap-1 text-sm">
+    <div className="flex flex-col gap-7">
+      <ol className="flex gap-1.5 text-sm">
         {minNoticeMin > 0 && (
-          <li className="flex w-[26%] min-w-0 flex-col gap-2">
-            <span aria-hidden className="h-12 rounded-l-xl bg-muted" />
+          <li className="flex w-[26%] min-w-0 flex-col gap-1.5">
+            <span aria-hidden className="mb-2.5 h-14 rounded-l-xl bg-muted" />
             <span className="font-medium">Too soon</span>
             <span className="text-muted-foreground">
               Next {formatMinutes(minNoticeMin)}
             </span>
           </li>
         )}
-        <li className="flex min-w-0 flex-1 flex-col gap-2">
+        <li className="flex min-w-0 flex-1 flex-col gap-1.5">
           <span
             aria-hidden
-            className="h-12 bg-primary"
+            className="mb-2.5 h-14 bg-primary"
             style={{
               borderRadius: minNoticeMin > 0 ? undefined : "0.75rem 0 0 0.75rem",
               backgroundImage:
@@ -32,13 +32,13 @@ export function BookingWindow({ rules }: { rules: BookingRules }) {
             Up to {maxAdvanceDays} days ahead
           </span>
         </li>
-        <li className="flex w-[22%] min-w-0 flex-col gap-2">
-          <span aria-hidden className="h-12 rounded-r-xl bg-muted" />
+        <li className="flex w-[22%] min-w-0 flex-col gap-1.5">
+          <span aria-hidden className="mb-2.5 h-14 rounded-r-xl bg-muted" />
           <span className="font-medium">Not yet</span>
           <span className="text-muted-foreground">Opens daily</span>
         </li>
       </ol>
-      <p className="text-sm text-pretty text-muted-foreground">
+      <p className="text-sm leading-relaxed text-pretty text-muted-foreground">
         A start time every {formatMinutes(slotStepMin)}. Customers can cancel or
         reschedule until{" "}
         {changeCutoffMin === 0

@@ -28,7 +28,7 @@ import { formatMinutes } from "@/lib/format";
 export function SettingsForms() {
   const { isAdmin } = useWorkspace();
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       {!isAdmin && (
         <Alert>
           <AlertDescription>
@@ -54,10 +54,10 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section className="grid gap-6 rounded-3xl border bg-card p-6 sm:p-8 lg:grid-cols-[1fr_1.8fr] lg:gap-12">
-      <div className="flex flex-col gap-1.5">
+    <section className="grid gap-8 rounded-3xl border bg-card px-5 py-8 sm:p-10 lg:grid-cols-[1fr_1.8fr] lg:gap-16">
+      <div className="flex flex-col gap-2.5">
         <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
-        <p className="text-sm text-pretty text-muted-foreground">
+        <p className="text-sm leading-relaxed text-pretty text-muted-foreground">
           {description}
         </p>
       </div>
@@ -105,7 +105,7 @@ function SaveForm({
         {isAdmin && (
           <Button
             type="submit"
-            className="self-start"
+            className="mt-2 self-start"
             disabled={saving || !dirty || !canSave}
           >
             {saving ? "Saving…" : "Save changes"}
@@ -199,7 +199,7 @@ function DetailsSection() {
               : "Available. Links to your old address will stop working."
           }
         />
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2">
           <LocaleFields
             timezone={timezone}
             currency={currency}
@@ -235,7 +235,7 @@ function TermsSection() {
         canSave={TERM_FIELDS.every(({ key }) => terms[key].trim() !== "")}
         onSave={() => updateTerms({ terms })}
       >
-        <p className="rounded-2xl bg-muted px-5 py-4 text-xl tracking-tight break-words text-muted-foreground">
+        <p className="rounded-2xl bg-muted px-6 py-6 text-xl tracking-tight break-words text-muted-foreground">
           Your{" "}
           <span className="font-semibold text-foreground">
             {terms.booking.toLowerCase()}
@@ -245,7 +245,7 @@ function TermsSection() {
             {terms.staff.toLowerCase()}
           </span>
         </p>
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2">
           {TERM_FIELDS.map(({ key, label }) => (
             <Field key={key}>
               <FieldLabel htmlFor={key}>{label}</FieldLabel>
@@ -320,8 +320,10 @@ function RulesSection() {
         dirty={RULE_FIELDS.some(({ key }) => rules[key] !== business.rules[key])}
         onSave={() => updateRules({ rules })}
       >
-        <BookingWindow rules={rules} />
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="mb-4">
+          <BookingWindow rules={rules} />
+        </div>
+        <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2">
           {RULE_FIELDS.map(({ key, label, description, options, format }) => (
             <Field key={key}>
               <FieldLabel htmlFor={key}>{label}</FieldLabel>

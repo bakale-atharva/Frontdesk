@@ -35,12 +35,12 @@ function SetUpLink({ className }: { className?: string }) {
 
 function Hero() {
   return (
-    <section className="mx-auto w-full max-w-7xl px-4 pt-12 sm:px-6 lg:pt-16">
-      <div className="mb-10 grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-16">
+    <section className="mx-auto w-full max-w-7xl px-4 pt-16 sm:px-8 lg:pt-28">
+      <div className="mb-14 grid gap-8 lg:mb-20 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-20">
         <h1 className="text-5xl leading-[1.02] font-semibold tracking-tighter text-balance sm:text-7xl">
           Booking that speaks your trade
         </h1>
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-8">
           <p className="text-lg leading-relaxed text-pretty text-muted-foreground">
             Barbers take appointments. Consultants take meetings. Frontdesk
             starts with the right words, services and look for your business.
@@ -55,8 +55,8 @@ function Hero() {
 
 function Wording() {
   return (
-    <section className="mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:py-32">
-      <div className="reveal mb-10 grid gap-4 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-16">
+    <section className="mx-auto w-full max-w-7xl px-4 py-28 sm:px-8 lg:py-44">
+      <div className="reveal mb-14 grid gap-6 lg:mb-20 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-20">
         <h2 className="text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">
           Same schedule underneath, your words on top
         </h2>
@@ -71,7 +71,7 @@ function Wording() {
           return (
             <li
               key={category}
-              className="reveal flex flex-col gap-1 border-b py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
+              className="reveal flex flex-col gap-2 border-b py-7 lg:py-8 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
             >
               <p className="text-2xl tracking-tight text-muted-foreground sm:text-3xl">
                 Your{" "}
@@ -95,8 +95,8 @@ function Wording() {
 function Rules() {
   return (
     <section className="border-y bg-card">
-      <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[1fr_1.5fr] lg:items-center lg:gap-16 lg:py-32">
-        <div className="reveal flex flex-col gap-4">
+      <div className="mx-auto grid w-full max-w-7xl gap-14 px-4 py-28 sm:px-8 lg:grid-cols-[1fr_1.5fr] lg:items-center lg:gap-24 lg:py-44">
+        <div className="reveal flex flex-col gap-6">
           <h2 className="text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">
             You decide when the desk is open
           </h2>
@@ -105,7 +105,7 @@ function Rules() {
             year. These are the starting rules, and each is a single setting.
           </p>
         </div>
-        <div className="reveal rounded-3xl border bg-background p-5 sm:p-8">
+        <div className="reveal rounded-3xl border bg-background p-6 sm:p-12">
           <BookingWindow rules={DEFAULT_RULES} />
         </div>
       </div>
@@ -130,19 +130,19 @@ const QUESTIONS = [
 
 function Setup() {
   return (
-    <section className="mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:py-32">
-      <div className="stage grid gap-12 rounded-3xl p-6 sm:p-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16 lg:p-16">
+    <section className="mx-auto w-full max-w-7xl px-4 py-28 sm:px-8 lg:py-44">
+      <div className="stage grid gap-14 rounded-3xl px-5 py-12 sm:p-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20 lg:p-20">
         <div className="flex flex-col gap-8">
           <h2 className="text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">
             Three questions and you&apos;re set up
           </h2>
           <SetUpLink className="bg-white text-stage hover:bg-white/90 focus-visible:ring-white/60" />
         </div>
-        <ol className="flex flex-col gap-3">
+        <ol className="flex flex-col gap-4">
           {QUESTIONS.map(({ title, text }, index) => (
             <li
               key={title}
-              className="flex gap-5 rounded-2xl bg-card p-5 text-card-foreground sm:p-6"
+              className="flex gap-6 rounded-2xl bg-card p-6 text-card-foreground sm:p-8"
             >
               <span
                 aria-hidden
@@ -154,7 +154,7 @@ function Setup() {
                 <h3 className="text-lg font-semibold tracking-tight">
                   {title}
                 </h3>
-                <p className="mt-1 text-pretty text-muted-foreground">{text}</p>
+                <p className="mt-2 leading-relaxed text-pretty text-muted-foreground">{text}</p>
               </div>
             </li>
           ))}

@@ -29,7 +29,7 @@ export function LiveDay() {
       <div
         role="group"
         aria-label="Type of business"
-        className="mb-4 flex flex-wrap gap-1.5"
+        className="mb-8 flex flex-wrap gap-2.5"
       >
         {CATEGORIES.map((option) => (
           <button
@@ -41,7 +41,7 @@ export function LiveDay() {
               setSwitched(true);
             }}
             className={cn(
-              "h-10 cursor-pointer rounded-full border px-4 text-sm font-medium outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
+              "h-10 cursor-pointer rounded-full border px-5 text-sm font-medium outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
               option === category
                 ? "border-primary bg-primary text-primary-foreground"
                 : "bg-card text-muted-foreground hover:border-border-strong hover:text-foreground",
@@ -127,11 +127,11 @@ function Day({
   return (
     <div
       className={cn(
-        "stage stage-rulings grid gap-6 rounded-3xl p-4 sm:p-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-8 lg:p-10",
+        "stage grid gap-12 rounded-3xl px-4 py-8 sm:p-10 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] xl:gap-14 xl:p-14",
         animate && "animate-swap-in",
       )}
     >
-      <div className="flex min-w-0 flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-5">
         <h2 className="text-sm font-medium">What your customer sees</h2>
         <BookingPagePreview
           name={name}
@@ -149,9 +149,9 @@ function Day({
           }}
         />
       </div>
-      <div className="flex min-w-0 flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-5">
         <h2 className="text-sm font-medium">What you see</h2>
-        <div className="flex flex-1 flex-col gap-4 rounded-2xl bg-card p-4 text-card-foreground shadow-2xl shadow-black/25 sm:p-6">
+        <div className="flex flex-1 flex-col gap-6 rounded-2xl bg-card p-4 pt-6 text-card-foreground shadow-2xl shadow-black/25 sm:p-8">
           <div className="flex items-baseline justify-between gap-4">
             <p className="text-lg font-semibold tracking-tight">Today</p>
             <p className="text-sm text-muted-foreground tabular-nums">

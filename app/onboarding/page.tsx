@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Set up your business" };
 export default function OnboardingPage() {
   return (
     <>
-      <header className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6">
+      <header className="flex h-18 items-center justify-between gap-4 px-4 sm:px-8">
         <Logo />
         <Suspense>
           <div className="flex items-center gap-3">
@@ -24,7 +24,7 @@ export default function OnboardingPage() {
           </div>
         </Suspense>
       </header>
-      <main className="flex w-full flex-1 flex-col px-4 pb-4">
+      <main className="flex w-full flex-1 flex-col px-4 pb-6 sm:px-8 sm:pb-8">
         <Suspense fallback={<OnboardingSkeleton />}>
           <RequireSession>
             <Onboarding fallback={<OnboardingSkeleton />} />
@@ -39,7 +39,7 @@ function OnboardingSkeleton() {
   return (
     <div aria-busy="true" aria-label="Loading" className="grid flex-1 gap-6 lg:grid-cols-[1.2fr_1fr]"
     >
-      <div className="flex w-full max-w-2xl flex-col gap-6 py-6 lg:justify-self-center lg:px-6 lg:py-16">
+      <div className="flex w-full max-w-2xl flex-col gap-12 py-10 lg:justify-self-center lg:px-10 lg:py-14">
         <Skeleton className="h-12 w-full max-w-md" />
         <Skeleton className="h-72 w-full" />
       </div>

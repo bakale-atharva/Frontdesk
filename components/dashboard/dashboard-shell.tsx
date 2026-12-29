@@ -31,9 +31,9 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   return (
     <SidebarProvider>
       <Sidebar>
-        <SidebarHeader className="gap-5 px-4 pt-5 pb-3">
+        <SidebarHeader className="gap-7 px-4 pt-7 pb-5">
           <Logo href="/dashboard" />
-          <div className="flex min-h-11 items-center rounded-2xl border bg-background px-1.5">
+          <div className="flex min-h-12 items-center rounded-2xl border bg-background px-2">
             <OrganizationSwitcher
               hidePersonal
               afterSelectOrganizationUrl="/dashboard"
@@ -44,16 +44,16 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         <SidebarContent>
           <Navigation />
         </SidebarContent>
-        <SidebarFooter className="border-t p-4">
+        <SidebarFooter className="border-t p-5">
           <UserButton showName />
         </SidebarFooter>
       </Sidebar>
       <SidebarInset className="min-w-0">
-        <div className="flex h-14 items-center gap-3 border-b px-3 md:hidden">
+        <div className="flex h-16 items-center gap-3 border-b px-3 md:hidden">
           <SidebarTrigger className="size-10" />
           <Logo href="/dashboard" />
         </div>
-        <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
+        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 px-4 py-6 sm:p-8 lg:gap-10 lg:p-12">
           {children}
         </div>
       </SidebarInset>
@@ -65,10 +65,10 @@ function Navigation() {
   const pathname = usePathname();
   const { setOpenMobile } = useSidebar();
   return (
-    <SidebarGroup>
+    <SidebarGroup className="px-4">
       <SidebarGroupContent>
         <nav aria-label="Dashboard">
-          <SidebarMenu>
+          <SidebarMenu className="gap-1.5">
             {NAVIGATION.map(({ href, label, icon: Icon }) => (
               <SidebarMenuItem key={href}>
                 <SidebarMenuButton
