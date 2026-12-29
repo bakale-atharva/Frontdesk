@@ -3,10 +3,8 @@ import { Suspense } from "react";
 
 export default function SignInPage() {
   return (
-    <div className="flex flex-1 items-center justify-center">
-      <Suspense>
-        <SignIn />
-      </Suspense>
-    </div>
+    <Suspense>
+      <SignIn />
+    </Suspense>
   );
 }
