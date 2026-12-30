@@ -53,3 +53,53 @@ export function majorInputToMinor(
   if (!Number.isFinite(number)) return null;
   return Math.round(number * 10 ** currencyDigits(currency));
 }
+
+const dateFormatters = new Map<string, Intl.DateTimeFormat>();
+
+function dateFormatter(timeZone: string, options: Intl.DateTimeFormatOptions) {
+  const key = `${timeZone}:${JSON.stringify(options)}`;
+  const cached = dateFormatters.get(key);
+  if (cached) return cached;
+  const formatter = new Intl.DateTimeFormat("en-US", { timeZone, ...options });
+  dateFormatters.set(key, formatter);
+  return formatter;
+}
+
+export function formatDateOnlyInZone(ms: number, timeZone: string): string {
+  return dateFormatter(timeZone, {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  }).format(new Date(ms));
+}
+
+export function formatClockInZone(ms: number, timeZone: string): string {
+  return dateFormatter(timeZone, {
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(new Date(ms));
+}
+
+export function formatDateTimeInZone(ms: number, timeZone: string): string {
+  return dateFormatter(timeZone, {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(new Date(ms));
+}
+
+/** "Dec 30, 2026 · 9:00 AM – 5:00 PM", or both dates when it spans days. */
+export function formatDateTimeRange(
+  startsAt: number,
+  endsAt: number,
+  timeZone: string,
+): string {
+  const startDate = formatDateOnlyInZone(startsAt, timeZone);
+  const endDate = formatDateOnlyInZone(endsAt, timeZone);
+  if (startDate === endDate) {
+    return `${startDate} · ${formatClockInZone(startsAt, timeZone)} – ${formatClockInZone(endsAt, timeZone)}`;
+  }
+  return `${formatDateTimeInZone(startsAt, timeZone)} – ${formatDateTimeInZone(endsAt, timeZone)}`;
+}

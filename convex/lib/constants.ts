@@ -1,7 +1,28 @@
 import type { BookingRules } from "./rules";
 
 /* Time */
+export const MINUTE_MS = 60_000;
+export const HOUR_MS = 60 * MINUTE_MS;
+export const DAY_MS = 24 * HOUR_MS;
 export const DAY_MINUTES = 24 * 60;
+
+/** Index matches `Date.getDay()`: 0 is Sunday. */
+export const WEEKDAY_NAMES = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+] as const;
+
+/** Weekdays in the order the editor shows them (Monday first). */
+export const WEEKDAY_ORDER = [1, 2, 3, 4, 5, 6, 0] as const;
+
+export const DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
+export const LOCAL_DATE_TIME_PATTERN =
+  /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/;
 
 /* Text lengths */
 export const MAX_NAME_LENGTH = 80;
@@ -9,6 +30,7 @@ export const MAX_TERM_LENGTH = 30;
 export const MAX_SERVICE_DESCRIPTION_LENGTH = 240;
 export const MAX_STAFF_TITLE_LENGTH = 80;
 export const MAX_STAFF_BIO_LENGTH = 500;
+export const MAX_TIME_OFF_REASON_LENGTH = 120;
 
 /* Services */
 export const MIN_DURATION_MIN = 5;
@@ -19,6 +41,10 @@ export const MAX_PRICE_MINOR = 100_000_000;
 
 /* Team */
 export const MAX_SERVICES_PER_STAFF = 100;
+
+/* Hours and time off */
+export const MAX_RANGES_PER_DAY = 8;
+export const MAX_TIME_OFF_MS = 366 * DAY_MS;
 
 /* Booking rules */
 export const DEFAULT_RULES: BookingRules = {

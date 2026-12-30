@@ -54,4 +54,26 @@ export default defineSchema({
     .index("by_business", ["businessId"])
     .index("by_staff", ["staffId"])
     .index("by_service", ["serviceId"]),
+
+  weeklyHours: defineTable({
+    businessId: v.id("businesses"),
+    staffId: v.id("staff"),
+    // 0 = Sunday … 6 = Saturday, in the business's timezone.
+    weekday: v.number(),
+    // Minutes after local midnight: [startMin, endMin).
+    startMin: v.number(),
+    endMin: v.number(),
+  })
+    .index("by_business", ["businessId"])
+    .index("by_staff_weekday", ["staffId", "weekday"]),
+
+  timeOff: defineTable({
+    businessId: v.id("businesses"),
+    // null means the whole business is closed.
+    staffId: v.union(v.id("staff"), v.null()),
+    // UTC milliseconds, half-open [startsAt, endsAt).
+    startsAt: v.number(),
+    endsAt: v.number(),
+    reason: v.string(),
+  }).index("by_business_start", ["businessId", "startsAt"]),
 });

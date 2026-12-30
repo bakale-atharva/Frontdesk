@@ -1,11 +1,12 @@
 import {
+  CalendarClock,
   LayoutDashboard,
   Scissors,
   Settings,
   Users,
 } from "lucide-react";
 import type { Doc } from "@/convex/_generated/dataModel";
-import { SLOT_STEPS } from "@/convex/lib/constants";
+import { DAY_MINUTES, SLOT_STEPS } from "@/convex/lib/constants";
 import { formatMinutes } from "@/lib/format";
 
 export const MOBILE_QUERY = "(max-width: 767px)";
@@ -14,6 +15,11 @@ export const NAVIGATION = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
   { href: "/dashboard/services", label: "Services", icon: Scissors },
   { href: "/dashboard/team", label: "Team", icon: Users },
+  {
+    href: "/dashboard/availability",
+    label: "Availability",
+    icon: CalendarClock,
+  },
   { href: "/dashboard/settings", label: "Settings", icon: Settings },
 ] as const;
 
@@ -80,6 +86,14 @@ export const RULE_FIELDS = [
       value === 0 ? "The start time" : `${formatMinutes(value)} before`,
   },
 ] as const;
+
+/* Working hours */
+/** Every quarter hour from 00:00 to 24:00, in minutes. */
+export const QUARTER_HOURS = Array.from(
+  { length: DAY_MINUTES / 15 + 1 },
+  (_, index) => index * 15,
+);
+export const STANDARD_DAY = { startMin: 9 * 60, endMin: 17 * 60 };
 
 /* Schedule and booking page previews */
 export const SCHEDULE_HOUR_REM = 4.5;
