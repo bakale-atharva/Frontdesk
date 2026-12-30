@@ -6,6 +6,14 @@ export const DAY_MINUTES = 24 * 60;
 /* Text lengths */
 export const MAX_NAME_LENGTH = 80;
 export const MAX_TERM_LENGTH = 30;
+export const MAX_SERVICE_DESCRIPTION_LENGTH = 240;
+
+/* Services */
+export const MIN_DURATION_MIN = 5;
+export const MAX_DURATION_MIN = 12 * 60;
+export const MAX_BUFFER_MIN = 4 * 60;
+/** Whole minor units (cents, paise). */
+export const MAX_PRICE_MINOR = 100_000_000;
 
 /* Booking rules */
 export const DEFAULT_RULES: BookingRules = {

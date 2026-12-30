@@ -1,4 +1,8 @@
-import { LayoutDashboard, Settings } from "lucide-react";
+import {
+  LayoutDashboard,
+  Scissors,
+  Settings,
+} from "lucide-react";
 import type { Doc } from "@/convex/_generated/dataModel";
 import { SLOT_STEPS } from "@/convex/lib/constants";
 import { formatMinutes } from "@/lib/format";
@@ -7,6 +11,7 @@ export const MOBILE_QUERY = "(max-width: 767px)";
 
 export const NAVIGATION = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
+  { href: "/dashboard/services", label: "Services", icon: Scissors },
   { href: "/dashboard/settings", label: "Settings", icon: Settings },
 ] as const;
 
