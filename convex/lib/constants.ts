@@ -46,6 +46,18 @@ export const MAX_SERVICES_PER_STAFF = 100;
 export const MAX_RANGES_PER_DAY = 8;
 export const MAX_TIME_OFF_MS = 366 * DAY_MS;
 
+/* Bookings */
+/** The longest a single booking can block a person's time. */
+export const MAX_BLOCK_MS = (MAX_DURATION_MIN + MAX_BUFFER_MIN) * MINUTE_MS;
+export const MAX_EMAIL_LENGTH = 254;
+export const MAX_PHONE_LENGTH = 40;
+export const MAX_NOTE_LENGTH = 500;
+export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/** 32 random bytes as base64url. */
+export const BOOKING_TOKEN_PATTERN = /^[A-Za-z0-9_-]{43}$/;
+/** Days of times sent at once. */
+export const SLOT_DAYS = 7;
+
 /* Booking rules */
 export const DEFAULT_RULES: BookingRules = {
   slotStepMin: 15,

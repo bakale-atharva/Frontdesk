@@ -8,7 +8,9 @@ export type AppErrorCode =
   | "already_exists"
   | "slug_taken"
   | "invalid_input"
-  | "not_found";
+  | "not_found"
+  | "slot_taken"
+  | "rate_limited";
 
 /** An expected failure whose message is safe to show to the user. */
 export function appError(code: AppErrorCode, message: string) {

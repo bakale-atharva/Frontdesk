@@ -76,4 +76,37 @@ export default defineSchema({
     endsAt: v.number(),
     reason: v.string(),
   }).index("by_business_start", ["businessId", "startsAt"]),
+
+  bookings: defineTable({
+    businessId: v.id("businesses"),
+    serviceId: v.id("services"),
+    staffId: v.id("staff"),
+    // What was agreed, kept when the service or person is edited later.
+    serviceName: v.string(),
+    staffName: v.string(),
+    priceMinor: v.number(),
+    currency: v.string(),
+    startsAt: v.number(),
+    endsAt: v.number(),
+    // endsAt plus the buffer: nothing else starts for this person before it.
+    blockedUntil: v.number(),
+    customer: v.object({
+      name: v.string(),
+      email: v.string(),
+      phone: v.string(),
+      note: v.string(),
+    }),
+    status: v.union(
+      v.literal("confirmed"),
+      v.literal("cancelled"),
+      v.literal("completed"),
+      v.literal("no_show"),
+    ),
+    source: v.union(v.literal("portal"), v.literal("agent")),
+    // SHA-256 of the customer's private link token.
+    tokenHash: v.string(),
+  })
+    .index("by_staff_start", ["staffId", "startsAt"])
+    .index("by_business_start", ["businessId", "startsAt"])
+    .index("by_tokenHash", ["tokenHash"]),
 });
