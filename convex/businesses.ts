@@ -1,6 +1,5 @@
-import type { Infer } from "convex/values";
 import { v } from "convex/values";
-import type { Doc, Id } from "./_generated/dataModel";
+import type { Id } from "./_generated/dataModel";
 import type { MutationCtx, QueryCtx } from "./_generated/server";
 import { mutation, query } from "./_generated/server";
 import {
@@ -13,41 +12,18 @@ import {
   CATEGORY_PRESETS,
   categoryValidator,
   termsValidator,
-  themeValidator,
 } from "./lib/categories";
 import type { Terms } from "./lib/categories";
+import {
+  DEFAULT_RULES,
+  MAX_NAME_LENGTH,
+  MAX_TERM_LENGTH,
+} from "./lib/constants";
 import { appError } from "./lib/errors";
 import { isCurrency, isTimeZone } from "./lib/locale";
-import { DEFAULT_RULES, rulesProblem, rulesValidator } from "./lib/rules";
+import { rulesProblem, rulesValidator } from "./lib/rules";
 import { slugProblem } from "./lib/slug";
-
-const businessValidator = v.object({
-  _id: v.id("businesses"),
-  slug: v.string(),
-  name: v.string(),
-  category: categoryValidator,
-  timezone: v.string(),
-  currency: v.string(),
-  terms: termsValidator,
-  rules: rulesValidator,
-  theme: themeValidator,
-  published: v.boolean(),
-});
-
-function toBusiness(doc: Doc<"businesses">): Infer<typeof businessValidator> {
-  return {
-    _id: doc._id,
-    slug: doc.slug,
-    name: doc.name,
-    category: doc.category,
-    timezone: doc.timezone,
-    currency: doc.currency,
-    terms: doc.terms,
-    rules: doc.rules,
-    theme: doc.theme,
-    published: doc.published,
-  };
-}
+import schema from "./schema";
 
 function cleanText(value: string, label: string, max: number): string {
   const text = value.trim().replace(/\s+/g, " ");
@@ -60,10 +36,10 @@ function cleanText(value: string, label: string, max: number): string {
 
 function cleanTerms(terms: Terms): Terms {
   return {
-    staff: cleanText(terms.staff, "Each word", 30),
-    staffPlural: cleanText(terms.staffPlural, "Each word", 30),
-    booking: cleanText(terms.booking, "Each word", 30),
-    bookingPlural: cleanText(terms.bookingPlural, "Each word", 30),
+    staff: cleanText(terms.staff, "Each word", MAX_TERM_LENGTH),
+    staffPlural: cleanText(terms.staffPlural, "Each word", MAX_TERM_LENGTH),
+    booking: cleanText(terms.booking, "Each word", MAX_TERM_LENGTH),
+    bookingPlural: cleanText(terms.bookingPlural, "Each word", MAX_TERM_LENGTH),
   };
 }
 
@@ -112,18 +88,14 @@ export const current = query({
     v.object({
       orgId: v.string(),
       role: v.union(v.literal("admin"), v.literal("member")),
-      business: v.union(v.null(), businessValidator),
+      business: v.union(v.null(), schema.doc("businesses")),
     }),
   ),
   handler: async (ctx) => {
     const org = await getOrg(ctx);
     if (org === null) return null;
     const business = await findBusiness(ctx, org.orgId);
-    return {
-      orgId: org.orgId,
-      role: org.role,
-      business: business === null ? null : toBusiness(business),
-    };
+    return { orgId: org.orgId, role: org.role, business };
   },
 });
 
@@ -159,7 +131,7 @@ export const create = mutation({
     if ((await findBusiness(ctx, org.orgId)) !== null) {
       throw appError("already_exists", "This organization is already set up.");
     }
-    const name = cleanText(args.name, "Business name", 80);
+    const name = cleanText(args.name, "Business name", MAX_NAME_LENGTH);
     await assertSlugFree(ctx, args.slug);
     assertLocale(args.timezone, args.currency);
     const preset = CATEGORY_PRESETS[args.category];
@@ -189,7 +161,7 @@ export const updateDetails = mutation({
   returns: v.null(),
   handler: async (ctx, args) => {
     const { business } = await requireBusiness(ctx, { admin: true });
-    const name = cleanText(args.name, "Business name", 80);
+    const name = cleanText(args.name, "Business name", MAX_NAME_LENGTH);
     await assertSlugFree(ctx, args.slug, business._id);
     assertLocale(args.timezone, args.currency);
     await ctx.db.patch("businesses", business._id, {

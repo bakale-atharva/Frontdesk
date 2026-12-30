@@ -2,19 +2,18 @@
 
 import { OrganizationList, useAuth } from "@clerk/nextjs";
 import { useConvexAuth, useQuery } from "convex/react";
-import type { FunctionReturnType } from "convex/server";
 import { redirect } from "next/navigation";
 import { createContext, use, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { api } from "@/convex/_generated/api";
+import type { Doc } from "@/convex/_generated/dataModel";
 
-type Current = NonNullable<FunctionReturnType<typeof api.businesses.current>>;
-type Business = NonNullable<Current["business"]>;
-type Workspace = { business: Business; isAdmin: boolean };
+const WorkspaceContext = createContext<{
+  business: Doc<"businesses">;
+  isAdmin: boolean;
+} | null>(null);
 
-const WorkspaceContext = createContext<Workspace | null>(null);
-
-export function useWorkspace(): Workspace {
+export function useWorkspace() {
   const workspace = use(WorkspaceContext);
   if (workspace === null) {
     throw new Error("useWorkspace must be used inside a dashboard page.");

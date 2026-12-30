@@ -9,14 +9,10 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { api } from "@/convex/_generated/api";
-import { SLUG_MAX, slugProblem } from "@/convex/lib/slug";
+import { SLUG_MAX } from "@/convex/lib/constants";
+import { slugProblem } from "@/convex/lib/slug";
 import { useDebounced } from "@/hooks/use-debounced";
-
-const PROBLEMS = {
-  invalid: "Use 3 to 40 lowercase letters, numbers and single hyphens.",
-  reserved: "That web address is reserved.",
-  taken: "That web address is already taken.",
-};
+import { SLUG_PROBLEMS } from "@/lib/constants";
 
 /** Early feedback only: the server checks the address again when saving. */
 export function useSlugStatus(slug: string) {
@@ -45,7 +41,7 @@ export function SlugField({
 }) {
   const problem =
     slug !== "" && status !== "available" && status !== "checking"
-      ? PROBLEMS[status]
+      ? SLUG_PROBLEMS[status]
       : null;
   return (
     <Field data-invalid={problem !== null || undefined}>

@@ -1,14 +1,7 @@
 import { Logo } from "@/components/logo";
-import { DAY_START } from "@/components/marketing/example-days";
 import { ScheduleBoard } from "@/components/schedule-board";
-
-const EXAMPLE = [
-  { id: "a", staff: 0, startMin: 540, durationMin: 60, title: "Check-up" },
-  { id: "b", staff: 1, startMin: 570, durationMin: 90, title: "Skin fade" },
-  { id: "c", staff: 0, startMin: 660, durationMin: 60, title: "Intro call" },
-  { id: "d", staff: 1, startMin: 720, durationMin: 60, title: "Blow-dry", fresh: true },
-  { id: "e", staff: 0, startMin: 780, durationMin: 60, title: "Workshop" },
-];
+import { EXAMPLE_SCHEDULE } from "@/lib/constants";
+import { DAY_START } from "@/lib/example-days";
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -29,7 +22,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         >
           <ScheduleBoard
             staff={["Ada", "Marcus"]}
-            bookings={EXAMPLE}
+            bookings={EXAMPLE_SCHEDULE}
             startMin={DAY_START}
             endMin={14 * 60}
           />

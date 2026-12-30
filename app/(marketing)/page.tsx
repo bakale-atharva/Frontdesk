@@ -4,7 +4,8 @@ import { BookingWindow } from "@/components/booking-window";
 import { LiveDay } from "@/components/marketing/live-day";
 import { buttonVariants } from "@/components/ui/button";
 import { CATEGORIES, CATEGORY_PRESETS } from "@/convex/lib/categories";
-import { DEFAULT_RULES } from "@/convex/lib/rules";
+import { DEFAULT_RULES } from "@/convex/lib/constants";
+import { SETUP_QUESTIONS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 export default function Home() {
@@ -113,21 +114,6 @@ function Rules() {
   );
 }
 
-const QUESTIONS = [
-  {
-    title: "What kind of business is it?",
-    text: "Your words, services and look start from the answer.",
-  },
-  {
-    title: "What's it called?",
-    text: "You get a web address to share, checked as you type.",
-  },
-  {
-    title: "Where do you work?",
-    text: "Sets the timezone and currency for every booking.",
-  },
-];
-
 function Setup() {
   return (
     <section className="mx-auto w-full max-w-7xl px-4 py-28 sm:px-8 lg:py-44">
@@ -139,7 +125,7 @@ function Setup() {
           <SetUpLink className="bg-white text-stage hover:bg-white/90 focus-visible:ring-white/60" />
         </div>
         <ol className="flex flex-col gap-4">
-          {QUESTIONS.map(({ title, text }, index) => (
+          {SETUP_QUESTIONS.map(({ title, text }, index) => (
             <li
               key={title}
               className="flex gap-6 rounded-2xl bg-card p-6 text-card-foreground sm:p-8"

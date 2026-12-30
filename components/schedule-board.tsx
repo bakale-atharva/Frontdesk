@@ -1,7 +1,6 @@
+import { SCHEDULE_HOUR_REM } from "@/lib/constants";
 import { formatTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
-
-const HOUR_REM = 4.5;
 
 export type BoardBooking = {
   id: string;
@@ -29,7 +28,7 @@ export function ScheduleBoard({
     { length: (endMin - startMin) / 60 },
     (_, index) => startMin + index * 60,
   );
-  const rem = (minutes: number) => `${(minutes / 60) * HOUR_REM}rem`;
+  const rem = (minutes: number) => `${(minutes / 60) * SCHEDULE_HOUR_REM}rem`;
 
   return (
     <div className="grid min-w-0 grid-cols-[3rem_1fr] sm:grid-cols-[4rem_1fr]">
@@ -60,7 +59,7 @@ export function ScheduleBoard({
                 height: rem(endMin - startMin),
                 backgroundImage:
                   "linear-gradient(to bottom, transparent calc(100% - 1px), var(--border) 1px)",
-                backgroundSize: `100% ${HOUR_REM}rem`,
+                backgroundSize: `100% ${SCHEDULE_HOUR_REM}rem`,
               }}
             >
               {bookings

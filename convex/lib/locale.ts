@@ -1,12 +1,7 @@
-export const CURRENCIES = [
-  "AED", "AUD", "BRL", "CAD", "CHF", "CNY", "CZK", "DKK", "EUR", "GBP",
-  "HKD", "IDR", "ILS", "INR", "JPY", "KES", "KRW", "MXN", "MYR", "NGN",
-  "NOK", "NZD", "PHP", "PLN", "SAR", "SEK", "SGD", "THB", "TRY", "USD",
-  "VND", "ZAR",
-] as const;
+import { CURRENCIES } from "./constants";
 
 export function isCurrency(value: string): boolean {
-  return (CURRENCIES as readonly string[]).includes(value);
+  return CURRENCIES.includes(value);
 }
 
 /** Accepts IANA names only, so fixed offsets like "+05:30" are refused. */

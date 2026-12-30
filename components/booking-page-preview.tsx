@@ -1,31 +1,10 @@
 import type { CSSProperties } from "react";
 import type { SampleService, Terms, Theme } from "@/convex/lib/categories";
 import { readableText } from "@/lib/color";
+import { EXAMPLE_TIMES, THEME_FONT, THEME_RADIUS } from "@/lib/constants";
 import { formatTime } from "@/lib/format";
 
-const RADIUS: Record<Theme["radius"], string> = {
-  none: "0px",
-  soft: "10px",
-  round: "22px",
-};
-
-const FONT: Record<Theme["font"], string> = {
-  sans: "var(--font-geist-sans)",
-  serif: "Georgia, 'Times New Roman', serif",
-  rounded: "ui-rounded, 'Arial Rounded MT Bold', var(--font-geist-sans)",
-};
-
 export type PreviewTime = { startMin: number; taken: boolean };
-
-/** Shown where the preview is only a picture. */
-const EXAMPLE_TIMES: PreviewTime[] = [
-  { startMin: 570, taken: false },
-  { startMin: 600, taken: true },
-  { startMin: 630, taken: false },
-  { startMin: 660, taken: false },
-  { startMin: 690, taken: true },
-  { startMin: 720, taken: false },
-];
 
 type Interaction = {
   service: number;
@@ -55,7 +34,7 @@ export function BookingPagePreview({
   interaction?: Interaction;
 }) {
   const dark = theme.mode === "dark";
-  const radius = RADIUS[theme.radius];
+  const radius = THEME_RADIUS[theme.radius];
   const line = dark ? "rgb(255 255 255 / 0.18)" : "rgb(0 0 0 / 0.13)";
   const service = interaction?.service ?? 0;
   const time = interaction ? interaction.time : 630;
@@ -73,7 +52,7 @@ export function BookingPagePreview({
         background: dark ? "#171614" : "#ffffff",
         color: dark ? "#f4f2ee" : "#1b1b1b",
         borderRadius: `min(${radius}, 22px)`,
-        fontFamily: FONT[theme.font],
+        fontFamily: THEME_FONT[theme.font],
       }}
     >
       <div>
