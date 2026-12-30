@@ -37,12 +37,14 @@ import {
   WEEKDAY_ORDER,
 } from "@/convex/lib/constants";
 import { QUARTER_HOURS, STANDARD_DAY } from "@/lib/constants";
+import { useVisitorTimeZone } from "@/hooks/use-visitor-time-zone";
 import { errorMessage } from "@/lib/errors";
 import {
   formatClockInZone,
   formatDateOnlyInZone,
   formatDateTimeRange,
   formatMinutes,
+  formatUtcOffset,
   formatTime,
 } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -798,22 +800,6 @@ function TimeOffPanel({
 /* Preview                                                                    */
 /* -------------------------------------------------------------------------- */
 
-function visitorTimeZone(): string {
-  try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-  } catch {
-    return "UTC";
-  }
-}
-
-function formatUtcOffset(minutes: number): string {
-  const sign = minutes < 0 ? "-" : "+";
-  const absolute = Math.abs(minutes);
-  const hours = Math.floor(absolute / 60);
-  const rest = absolute % 60;
-  return `UTC${sign}${hours}${rest === 0 ? "" : `:${String(rest).padStart(2, "0")}`}`;
-}
-
 function PreviewPanel({
   staff,
   assignments,
@@ -832,7 +818,7 @@ function PreviewPanel({
     dateStringInZone(Date.now(), business.timezone),
   );
   const [staffId, setStaffId] = useState("");
-  const [zone] = useState(visitorTimeZone);
+  const zone = useVisitorTimeZone();
 
   const selectedService =
     activeServices.find((service) => service._id === serviceId) ??

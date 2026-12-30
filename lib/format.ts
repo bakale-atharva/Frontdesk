@@ -103,3 +103,38 @@ export function formatDateTimeRange(
   }
   return `${formatDateTimeInZone(startsAt, timeZone)} – ${formatDateTimeInZone(endsAt, timeZone)}`;
 }
+
+/** "Mon, Jan 4" for a calendar date like "2027-01-04". */
+export function formatDateString(
+  date: string,
+  options: Intl.DateTimeFormatOptions = {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  },
+): string {
+  return dateFormatter("UTC", options).format(new Date(`${date}T00:00:00Z`));
+}
+
+/** "Monday, January 4, 2027". */
+export function formatLongDateInZone(ms: number, timeZone: string): string {
+  return dateFormatter(timeZone, {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  }).format(new Date(ms));
+}
+
+/** Minutes after midnight on a 12-hour clock: 630 → "10:30 AM". */
+export function formatClock(minutes: number): string {
+  return formatClockInZone(minutes * 60_000, "UTC");
+}
+
+/** Minutes east of Greenwich: 330 → "UTC+5:30". */
+export function formatUtcOffset(minutes: number): string {
+  const sign = minutes < 0 ? "-" : "+";
+  const absolute = Math.abs(minutes);
+  const rest = absolute % 60;
+  return `UTC${sign}${Math.floor(absolute / 60)}${rest === 0 ? "" : `:${String(rest).padStart(2, "0")}`}`;
+}

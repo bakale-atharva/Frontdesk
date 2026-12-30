@@ -2,7 +2,8 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/* A light business page stays light when the visitor's system is dark. */
+@custom-variant dark (&:is(.dark *):not(.portal-light, .portal-light *));
 
 @theme inline {
   --color-background: var(--background);
@@ -180,4 +181,15 @@
       animation-range: entry 0% entry 70%;
     }
   }
+}
+
+/* On a business's own pages, controls follow its corner setting. */
+.portal
+  :is(
+    [data-slot="button"],
+    [data-slot="input"],
+    [data-slot="textarea"],
+    [data-slot="native-select"]
+  ) {
+  border-radius: var(--radius);
 }
