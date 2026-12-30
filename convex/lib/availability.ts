@@ -261,7 +261,7 @@ export function slotsForDay(
   input: {
     timeZone: string;
     rules: BookingRules;
-    service: Doc<"services">;
+    service: Pick<Doc<"services">, "durationMin" | "bufferMin">;
     staff: Doc<"staff">[];
     weeklyHours: Doc<"weeklyHours">[];
     timeOff: Doc<"timeOff">[];

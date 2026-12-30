@@ -21,6 +21,10 @@ import { appError } from "./errors";
 import { limits } from "./limits";
 
 type Customer = Doc<"bookings">["customer"];
+type BookableService = Pick<
+  Doc<"services">,
+  "_id" | "durationMin" | "bufferMin"
+>;
 
 const slotTaken = () =>
   appError("slot_taken", "That time was just taken. Please pick another one.");
@@ -82,7 +86,7 @@ export async function findSlots(
   ctx: QueryCtx | MutationCtx,
   business: Doc<"businesses">,
   options: {
-    service: Doc<"services">;
+    service: BookableService;
     /** null means anyone who offers the service. */
     staffId: Id<"staff"> | null;
     from: string;
@@ -307,12 +311,11 @@ export async function findMoveSlots(
   booking: Doc<"bookings">,
   options: { from: string; days: number; now: number },
 ) {
-  const service = await ownedService(ctx, business, booking.serviceId);
   return await findSlots(ctx, business, {
     ...options,
-    // Keep what was booked, even if the service was edited since.
+    // Keep what was booked, even if the service was edited or hidden since.
     service: {
-      ...service,
+      _id: booking.serviceId,
       durationMin: (booking.endsAt - booking.startsAt) / MINUTE_MS,
       bufferMin: (booking.blockedUntil - booking.endsAt) / MINUTE_MS,
     },
