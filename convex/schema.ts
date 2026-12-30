@@ -35,4 +35,23 @@ export default defineSchema({
     active: v.boolean(),
     order: v.number(),
   }).index("by_business", ["businessId", "order"]),
+
+  staff: defineTable({
+    businessId: v.id("businesses"),
+    name: v.string(),
+    title: v.string(),
+    bio: v.string(),
+    photoId: v.union(v.id("_storage"), v.null()),
+    active: v.boolean(),
+    order: v.number(),
+  }).index("by_business", ["businessId", "order"]),
+
+  staffServices: defineTable({
+    businessId: v.id("businesses"),
+    staffId: v.id("staff"),
+    serviceId: v.id("services"),
+  })
+    .index("by_business", ["businessId"])
+    .index("by_staff", ["staffId"])
+    .index("by_service", ["serviceId"]),
 });

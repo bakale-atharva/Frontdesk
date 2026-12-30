@@ -17,6 +17,7 @@ import type * as lib_locale from "../lib/locale.js";
 import type * as lib_rules from "../lib/rules.js";
 import type * as lib_slug from "../lib/slug.js";
 import type * as services from "../services.js";
+import type * as team from "../team.js";
 
 import type {
   ApiFromModules,
@@ -34,6 +35,7 @@ declare const fullApi: ApiFromModules<{
   "lib/rules": typeof lib_rules;
   "lib/slug": typeof lib_slug;
   services: typeof services;
+  team: typeof team;
 }>;
 
 /**
