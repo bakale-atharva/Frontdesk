@@ -8,13 +8,18 @@
  * @module
  */
 
+import type * as availability from "../availability.js";
 import type * as businesses from "../businesses.js";
 import type * as lib_auth from "../lib/auth.js";
+import type * as lib_availability from "../lib/availability.js";
 import type * as lib_categories from "../lib/categories.js";
+import type * as lib_constants from "../lib/constants.js";
 import type * as lib_errors from "../lib/errors.js";
 import type * as lib_locale from "../lib/locale.js";
 import type * as lib_rules from "../lib/rules.js";
 import type * as lib_slug from "../lib/slug.js";
+import type * as services from "../services.js";
+import type * as team from "../team.js";
 
 import type {
   ApiFromModules,
@@ -23,13 +28,18 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  availability: typeof availability;
   businesses: typeof businesses;
   "lib/auth": typeof lib_auth;
+  "lib/availability": typeof lib_availability;
   "lib/categories": typeof lib_categories;
+  "lib/constants": typeof lib_constants;
   "lib/errors": typeof lib_errors;
   "lib/locale": typeof lib_locale;
   "lib/rules": typeof lib_rules;
   "lib/slug": typeof lib_slug;
+  services: typeof services;
+  team: typeof team;
 }>;
 
 /**

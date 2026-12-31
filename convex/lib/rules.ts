@@ -1,5 +1,6 @@
 import type { Infer } from "convex/values";
 import { v } from "convex/values";
+import { MAX_ADVANCE_DAYS, MAX_NOTICE_MIN, SLOT_STEPS } from "./constants";
 
 export const rulesValidator = v.object({
   slotStepMin: v.number(),
@@ -10,19 +11,8 @@ export const rulesValidator = v.object({
 
 export type BookingRules = Infer<typeof rulesValidator>;
 
-export const DEFAULT_RULES: BookingRules = {
-  slotStepMin: 15,
-  minNoticeMin: 120,
-  maxAdvanceDays: 60,
-  changeCutoffMin: 120,
-};
-
-export const SLOT_STEPS = [5, 10, 15, 20, 30, 60] as const;
-export const MAX_NOTICE_MIN = 14 * 24 * 60;
-export const MAX_ADVANCE_DAYS = 365;
-
 export function rulesProblem(rules: BookingRules): string | null {
-  if (!(SLOT_STEPS as readonly number[]).includes(rules.slotStepMin)) {
+  if (!SLOT_STEPS.includes(rules.slotStepMin)) {
     return "Choose one of the listed slot lengths.";
   }
   const inRange = (value: number, min: number, max: number) =>

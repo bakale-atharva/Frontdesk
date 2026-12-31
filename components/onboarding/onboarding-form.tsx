@@ -19,15 +19,11 @@ import {
   CATEGORY_PRESETS,
   type Category,
 } from "@/convex/lib/categories";
+import { MAX_NAME_LENGTH } from "@/convex/lib/constants";
 import { slugify } from "@/convex/lib/slug";
+import { SETUP_QUESTIONS } from "@/lib/constants";
 import { errorMessage } from "@/lib/errors";
 import { cn } from "@/lib/utils";
-
-const TITLES = [
-  "What kind of business is it?",
-  "What's it called?",
-  "Where do you work?",
-];
 
 export function OnboardingForm({ suggestedName }: { suggestedName: string }) {
   const create = useMutation(api.businesses.create);
@@ -63,7 +59,7 @@ export function OnboardingForm({ suggestedName }: { suggestedName: string }) {
     event.preventDefault();
     if (!canContinue || saving || category === null) return;
     setError(null);
-    if (step < TITLES.length - 1) {
+    if (step < SETUP_QUESTIONS.length - 1) {
       setStep(step + 1);
       return;
     }
@@ -87,7 +83,7 @@ export function OnboardingForm({ suggestedName }: { suggestedName: string }) {
       >
         <div className="flex flex-col gap-3">
           <div aria-hidden className="mb-8 flex gap-2">
-            {TITLES.map((title, index) => (
+            {SETUP_QUESTIONS.map(({ title }, index) => (
               <span
                 key={title}
                 className={cn(
@@ -98,14 +94,14 @@ export function OnboardingForm({ suggestedName }: { suggestedName: string }) {
             ))}
           </div>
           <p className="text-sm text-muted-foreground tabular-nums">
-            Step {step + 1} of {TITLES.length}
+            Step {step + 1} of {SETUP_QUESTIONS.length}
           </p>
           <h1
             ref={heading}
             tabIndex={-1}
             className="text-4xl leading-tight font-semibold tracking-tight text-balance outline-none sm:text-5xl"
           >
-            {TITLES[step]}
+            {SETUP_QUESTIONS[step].title}
           </h1>
         </div>
 
@@ -149,7 +145,7 @@ export function OnboardingForm({ suggestedName }: { suggestedName: string }) {
                 id="name"
                 value={name}
                 onChange={(event) => setName(event.target.value)}
-                maxLength={80}
+                maxLength={MAX_NAME_LENGTH}
                 autoComplete="organization"
               />
             </Field>
@@ -192,7 +188,7 @@ export function OnboardingForm({ suggestedName }: { suggestedName: string }) {
             <span />
           )}
           <Button type="submit" size="lg" disabled={!canContinue || saving}>
-            {step < TITLES.length - 1
+            {step < SETUP_QUESTIONS.length - 1
               ? "Continue"
               : saving
                 ? "Creating…"

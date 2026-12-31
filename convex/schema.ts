@@ -23,4 +23,57 @@ export default defineSchema({
   })
     .index("by_orgId", ["orgId"])
     .index("by_slug", ["slug"]),
+
+  services: defineTable({
+    businessId: v.id("businesses"),
+    name: v.string(),
+    description: v.string(),
+    durationMin: v.number(),
+    bufferMin: v.number(),
+    // Whole minor units (cents, paise).
+    priceMinor: v.number(),
+    active: v.boolean(),
+    order: v.number(),
+  }).index("by_business", ["businessId", "order"]),
+
+  staff: defineTable({
+    businessId: v.id("businesses"),
+    name: v.string(),
+    title: v.string(),
+    bio: v.string(),
+    photoId: v.union(v.id("_storage"), v.null()),
+    active: v.boolean(),
+    order: v.number(),
+  }).index("by_business", ["businessId", "order"]),
+
+  staffServices: defineTable({
+    businessId: v.id("businesses"),
+    staffId: v.id("staff"),
+    serviceId: v.id("services"),
+  })
+    .index("by_business", ["businessId"])
+    .index("by_staff", ["staffId"])
+    .index("by_service", ["serviceId"]),
+
+  weeklyHours: defineTable({
+    businessId: v.id("businesses"),
+    staffId: v.id("staff"),
+    // 0 = Sunday … 6 = Saturday, in the business's timezone.
+    weekday: v.number(),
+    // Minutes after local midnight: [startMin, endMin).
+    startMin: v.number(),
+    endMin: v.number(),
+  })
+    .index("by_business", ["businessId"])
+    .index("by_staff_weekday", ["staffId", "weekday"]),
+
+  timeOff: defineTable({
+    businessId: v.id("businesses"),
+    // null means the whole business is closed.
+    staffId: v.union(v.id("staff"), v.null()),
+    // UTC milliseconds, half-open [startsAt, endsAt).
+    startsAt: v.number(),
+    endsAt: v.number(),
+    reason: v.string(),
+  }).index("by_business_start", ["businessId", "startsAt"]),
 });

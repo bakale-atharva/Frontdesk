@@ -1,9 +1,8 @@
 import { useSyncExternalStore } from "react";
-
-const QUERY = "(max-width: 767px)";
+import { MOBILE_QUERY } from "@/lib/constants";
 
 function subscribe(onChange: () => void) {
-  const media = window.matchMedia(QUERY);
+  const media = window.matchMedia(MOBILE_QUERY);
   media.addEventListener("change", onChange);
   return () => media.removeEventListener("change", onChange);
 }
@@ -11,7 +10,7 @@ function subscribe(onChange: () => void) {
 export function useIsMobile(): boolean {
   return useSyncExternalStore(
     subscribe,
-    () => window.matchMedia(QUERY).matches,
+    () => window.matchMedia(MOBILE_QUERY).matches,
     () => false,
   );
 }

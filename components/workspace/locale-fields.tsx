@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
-import { CURRENCIES } from "@/convex/lib/locale";
+import { CURRENCIES } from "@/convex/lib/constants";
 
 export function LocaleFields({
   timezone,

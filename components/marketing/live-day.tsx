@@ -2,22 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { BookingPagePreview } from "@/components/booking-page-preview";
-import {
-  DAY_END,
-  DAY_START,
-  EXAMPLE_DAYS,
-} from "@/components/marketing/example-days";
 import { ScheduleBoard, type BoardBooking } from "@/components/schedule-board";
 import {
   CATEGORIES,
   CATEGORY_PRESETS,
   type Category,
 } from "@/convex/lib/categories";
+import { DEMO_ARRIVAL_MS, DEMO_OFFERED_TIMES } from "@/lib/constants";
+import { DAY_END, DAY_START, EXAMPLE_DAYS } from "@/lib/example-days";
 import { formatTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
-
-const OFFERED = [630, 660, 690, 720, 750, 780];
-const ARRIVE_EVERY_MS = 2200;
 
 /** Book on the customer's page and watch it land in the business's day. */
 export function LiveDay() {
@@ -95,7 +89,7 @@ function Day({
               ? add(current, next)
               : current;
           }),
-        ARRIVE_EVERY_MS * (index + 1),
+        DEMO_ARRIVAL_MS * (index + 1),
       ),
     );
     return () => timers.forEach(clearTimeout);
@@ -108,7 +102,7 @@ function Day({
     staff
       .map((_, person) => person)
       .filter((person) => isFree(bookings, person, startMin, durationMin));
-  const times = OFFERED.map((startMin) => ({
+  const times = DEMO_OFFERED_TIMES.map((startMin) => ({
     startMin,
     taken: freeStaff(startMin).length === 0,
   }));

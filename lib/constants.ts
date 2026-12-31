@@ -1,0 +1,135 @@
+import {
+  CalendarClock,
+  LayoutDashboard,
+  Scissors,
+  Settings,
+  Users,
+} from "lucide-react";
+import type { Doc } from "@/convex/_generated/dataModel";
+import { DAY_MINUTES, SLOT_STEPS } from "@/convex/lib/constants";
+import { formatMinutes } from "@/lib/format";
+
+export const MOBILE_QUERY = "(max-width: 767px)";
+
+export const NAVIGATION = [
+  { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
+  { href: "/dashboard/services", label: "Services", icon: Scissors },
+  { href: "/dashboard/team", label: "Team", icon: Users },
+  {
+    href: "/dashboard/availability",
+    label: "Availability",
+    icon: CalendarClock,
+  },
+  { href: "/dashboard/settings", label: "Settings", icon: Settings },
+] as const;
+
+/* Onboarding */
+export const SETUP_QUESTIONS = [
+  {
+    title: "What kind of business is it?",
+    text: "Your words, services and look start from the answer.",
+  },
+  {
+    title: "What's it called?",
+    text: "You get a web address to share, checked as you type.",
+  },
+  {
+    title: "Where do you work?",
+    text: "Sets the timezone and currency for every booking.",
+  },
+];
+
+export const SLUG_PROBLEMS = {
+  invalid: "Use 3 to 40 lowercase letters, numbers and single hyphens.",
+  reserved: "That web address is reserved.",
+  taken: "That web address is already taken.",
+};
+
+/* Settings */
+export const TERM_FIELDS = [
+  { key: "staff", label: "One person" },
+  { key: "staffPlural", label: "Several people" },
+  { key: "booking", label: "One visit" },
+  { key: "bookingPlural", label: "Several visits" },
+] as const;
+
+const NOTICE_OPTIONS = [0, 60, 120, 240, 720, 1440, 2880, 10080];
+
+export const RULE_FIELDS = [
+  {
+    key: "slotStepMin",
+    label: "Start times every",
+    description: "How far apart the times customers can pick are.",
+    options: SLOT_STEPS,
+    format: formatMinutes,
+  },
+  {
+    key: "minNoticeMin",
+    label: "Minimum notice",
+    description: "The shortest time between booking and the visit.",
+    options: NOTICE_OPTIONS,
+    format: formatMinutes,
+  },
+  {
+    key: "maxAdvanceDays",
+    label: "Book ahead",
+    description: "How far into the future customers can book.",
+    options: [7, 14, 30, 60, 90, 180, 365],
+    format: (days: number) => `${days} days`,
+  },
+  {
+    key: "changeCutoffMin",
+    label: "Cancel or reschedule until",
+    description: "How long before the visit customers can still change it.",
+    options: NOTICE_OPTIONS,
+    format: (value: number) =>
+      value === 0 ? "The start time" : `${formatMinutes(value)} before`,
+  },
+] as const;
+
+/* Working hours */
+/** Every quarter hour from 00:00 to 24:00, in minutes. */
+export const QUARTER_HOURS = Array.from(
+  { length: DAY_MINUTES / 15 + 1 },
+  (_, index) => index * 15,
+);
+export const STANDARD_DAY = { startMin: 9 * 60, endMin: 17 * 60 };
+
+/* Schedule and booking page previews */
+export const SCHEDULE_HOUR_REM = 4.5;
+
+export const THEME_RADIUS: Record<Doc<"businesses">["theme"]["radius"], string> =
+  {
+    none: "0px",
+    soft: "10px",
+    round: "22px",
+  };
+
+export const THEME_FONT: Record<Doc<"businesses">["theme"]["font"], string> = {
+  sans: "var(--font-geist-sans)",
+  serif: "Georgia, 'Times New Roman', serif",
+  rounded: "ui-rounded, 'Arial Rounded MT Bold', var(--font-geist-sans)",
+};
+
+/** Shown where the booking page preview is only a picture. */
+export const EXAMPLE_TIMES = [
+  { startMin: 570, taken: false },
+  { startMin: 600, taken: true },
+  { startMin: 630, taken: false },
+  { startMin: 660, taken: false },
+  { startMin: 690, taken: true },
+  { startMin: 720, taken: false },
+];
+
+/** The schedule beside the sign-in form. */
+export const EXAMPLE_SCHEDULE = [
+  { id: "a", staff: 0, startMin: 540, durationMin: 60, title: "Check-up" },
+  { id: "b", staff: 1, startMin: 570, durationMin: 90, title: "Skin fade" },
+  { id: "c", staff: 0, startMin: 660, durationMin: 60, title: "Intro call" },
+  { id: "d", staff: 1, startMin: 720, durationMin: 60, title: "Blow-dry", fresh: true },
+  { id: "e", staff: 0, startMin: 780, durationMin: 60, title: "Workshop" },
+];
+
+/* Landing page demo */
+export const DEMO_OFFERED_TIMES = [630, 660, 690, 720, 750, 780];
+export const DEMO_ARRIVAL_MS = 2200;

@@ -20,10 +20,9 @@ import { LocaleFields } from "@/components/workspace/locale-fields";
 import { SlugField, useSlugStatus } from "@/components/workspace/slug-field";
 import { useWorkspace } from "@/components/workspace/workspace-gate";
 import { api } from "@/convex/_generated/api";
-import type { Terms } from "@/convex/lib/categories";
-import { SLOT_STEPS, type BookingRules } from "@/convex/lib/rules";
+import { MAX_NAME_LENGTH, MAX_TERM_LENGTH } from "@/convex/lib/constants";
+import { RULE_FIELDS, TERM_FIELDS } from "@/lib/constants";
 import { errorMessage } from "@/lib/errors";
-import { formatMinutes } from "@/lib/format";
 
 export function SettingsForms() {
   const { isAdmin } = useWorkspace();
@@ -183,7 +182,7 @@ function DetailsSection() {
           <Input
             id="name"
             value={name}
-            maxLength={80}
+            maxLength={MAX_NAME_LENGTH}
             disabled={!isAdmin}
             onChange={(event) => setName(event.target.value)}
           />
@@ -212,13 +211,6 @@ function DetailsSection() {
     </Section>
   );
 }
-
-const TERM_FIELDS: { key: keyof Terms; label: string }[] = [
-  { key: "staff", label: "One person" },
-  { key: "staffPlural", label: "Several people" },
-  { key: "booking", label: "One visit" },
-  { key: "bookingPlural", label: "Several visits" },
-];
 
 function TermsSection() {
   const { business, isAdmin } = useWorkspace();
@@ -252,7 +244,7 @@ function TermsSection() {
               <Input
                 id={key}
                 value={terms[key]}
-                maxLength={30}
+                maxLength={MAX_TERM_LENGTH}
                 disabled={!isAdmin}
                 onChange={(event) =>
                   setTerms({ ...terms, [key]: event.target.value })
@@ -265,46 +257,6 @@ function TermsSection() {
     </Section>
   );
 }
-
-const HOURS = [0, 60, 120, 240, 720, 1440, 2880, 10080];
-
-const RULE_FIELDS: {
-  key: keyof BookingRules;
-  label: string;
-  description: string;
-  options: readonly number[];
-  format: (value: number) => string;
-}[] = [
-  {
-    key: "slotStepMin",
-    label: "Start times every",
-    description: "How far apart the times customers can pick are.",
-    options: SLOT_STEPS,
-    format: formatMinutes,
-  },
-  {
-    key: "minNoticeMin",
-    label: "Minimum notice",
-    description: "The shortest time between booking and the visit.",
-    options: HOURS,
-    format: formatMinutes,
-  },
-  {
-    key: "maxAdvanceDays",
-    label: "Book ahead",
-    description: "How far into the future customers can book.",
-    options: [7, 14, 30, 60, 90, 180, 365],
-    format: (days) => `${days} days`,
-  },
-  {
-    key: "changeCutoffMin",
-    label: "Cancel or reschedule until",
-    description: "How long before the visit customers can still change it.",
-    options: HOURS,
-    format: (value) =>
-      value === 0 ? "The start time" : `${formatMinutes(value)} before`,
-  },
-];
 
 function RulesSection() {
   const { business, isAdmin } = useWorkspace();

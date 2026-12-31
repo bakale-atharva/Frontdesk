@@ -7,7 +7,8 @@ export type AppErrorCode =
   | "no_business"
   | "already_exists"
   | "slug_taken"
-  | "invalid_input";
+  | "invalid_input"
+  | "not_found";
 
 /** An expected failure whose message is safe to show to the user. */
 export function appError(code: AppErrorCode, message: string) {
