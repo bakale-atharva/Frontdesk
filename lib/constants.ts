@@ -2,12 +2,14 @@ import {
   CalendarClock,
   CalendarDays,
   LayoutDashboard,
+  Palette,
   Scissors,
   Settings,
   Users,
 } from "lucide-react";
 import type { Doc } from "@/convex/_generated/dataModel";
-import { DAY_MINUTES, SLOT_STEPS } from "@/convex/lib/constants";
+import { CATEGORY_PRESETS } from "@/convex/lib/categories";
+import { DAY_MINUTES, IMAGE_LIMITS, SLOT_STEPS } from "@/convex/lib/constants";
 import { formatMinutes } from "@/lib/format";
 
 export const MOBILE_QUERY = "(max-width: 767px)";
@@ -22,6 +24,7 @@ export const NAVIGATION = [
     label: "Availability",
     icon: CalendarClock,
   },
+  { href: "/dashboard/brand", label: "Brand", icon: Palette },
   { href: "/dashboard/settings", label: "Settings", icon: Settings },
 ] as const;
 
@@ -111,8 +114,8 @@ export const THEME_RADIUS: Record<Doc<"businesses">["theme"]["radius"], string> 
 
 export const THEME_FONT: Record<Doc<"businesses">["theme"]["font"], string> = {
   sans: "var(--font-geist-sans)",
-  serif: "Georgia, 'Times New Roman', serif",
-  rounded: "ui-rounded, 'Arial Rounded MT Bold', var(--font-geist-sans)",
+  serif: "var(--font-lora), Georgia, serif",
+  rounded: "var(--font-nunito), ui-rounded, var(--font-geist-sans)",
 };
 
 export const THEME_SURFACE: Record<
@@ -122,6 +125,50 @@ export const THEME_SURFACE: Record<
   light: { background: "#f7f7f5", card: "#ffffff", text: "#1b1b1b" },
   dark: { background: "#121110", card: "#1c1a18", text: "#f4f2ee" },
 };
+
+/** Each kind of business starts from one of these. Any business can use any. */
+export const THEME_PRESETS = [
+  { name: "Rosewood", theme: CATEGORY_PRESETS.salon.theme },
+  { name: "Amber", theme: CATEGORY_PRESETS.barbershop.theme },
+  { name: "Lagoon", theme: CATEGORY_PRESETS.dentist.theme },
+  { name: "Indigo", theme: CATEGORY_PRESETS.tech_support.theme },
+  { name: "Pine", theme: CATEGORY_PRESETS.consultancy.theme },
+  { name: "Graphite", theme: CATEGORY_PRESETS.other.theme },
+];
+
+export const THEME_OPTIONS = {
+  mode: [
+    { value: "light", label: "Light" },
+    { value: "dark", label: "Dark" },
+  ],
+  font: [
+    { value: "sans", label: "Clean" },
+    { value: "serif", label: "Classic" },
+    { value: "rounded", label: "Friendly" },
+  ],
+  radius: [
+    { value: "none", label: "Square" },
+    { value: "soft", label: "Soft" },
+    { value: "round", label: "Round" },
+  ],
+} as const;
+
+export const IMAGE_TYPES = "image/png,image/jpeg,image/webp";
+export const IMAGE_FIELDS = [
+  {
+    kind: "logo",
+    label: "Logo",
+    hint: `Square works best. PNG, JPEG or WebP, up to ${IMAGE_LIMITS.logo.maxMb} MB.`,
+  },
+  {
+    kind: "cover",
+    label: "Cover photo",
+    hint: `Wide works best. PNG, JPEG or WebP, up to ${IMAGE_LIMITS.cover.maxMb} MB.`,
+  },
+] as const;
+
+/** Pixels on each side of the downloaded QR code. */
+export const QR_SIZE = 1200;
 
 /** Times shown on the booking page refresh this often as notice runs out. */
 export const CLOCK_STEP_MS = 60_000;
