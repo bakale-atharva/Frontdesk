@@ -1,5 +1,6 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
+import { entitlementValidator } from "./lib/billing";
 import { contentValidator } from "./lib/brand";
 import {
   categoryValidator,
@@ -115,4 +116,9 @@ export default defineSchema({
     .index("by_business", ["businessId"])
     .index("by_business_start", ["businessId", "startsAt"])
     .index("by_tokenHash", ["tokenHash"]),
+
+  // What each organization has paid for. Only the Clerk webhook writes here.
+  entitlements: defineTable(entitlementValidator)
+    .index("by_org_plan", ["orgId", "plan"])
+    .index("by_item", ["itemId"]),
 });

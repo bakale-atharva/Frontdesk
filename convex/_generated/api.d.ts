@@ -9,11 +9,14 @@
  */
 
 import type * as availability from "../availability.js";
+import type * as billing from "../billing.js";
 import type * as bookings from "../bookings.js";
 import type * as brand from "../brand.js";
 import type * as businesses from "../businesses.js";
+import type * as http from "../http.js";
 import type * as lib_auth from "../lib/auth.js";
 import type * as lib_availability from "../lib/availability.js";
+import type * as lib_billing from "../lib/billing.js";
 import type * as lib_bookings from "../lib/bookings.js";
 import type * as lib_brand from "../lib/brand.js";
 import type * as lib_categories from "../lib/categories.js";
@@ -36,11 +39,14 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   availability: typeof availability;
+  billing: typeof billing;
   bookings: typeof bookings;
   brand: typeof brand;
   businesses: typeof businesses;
+  http: typeof http;
   "lib/auth": typeof lib_auth;
   "lib/availability": typeof lib_availability;
+  "lib/billing": typeof lib_billing;
   "lib/bookings": typeof lib_bookings;
   "lib/brand": typeof lib_brand;
   "lib/categories": typeof lib_categories;

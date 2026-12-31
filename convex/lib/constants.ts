@@ -93,6 +93,24 @@ export const EMPTY_CONTENT: Content = {
   address: "",
 };
 
+/* Plans */
+/** Slug of the paid plan in Clerk Billing. It includes the booking agent. */
+export const PRO_PLAN = "pro";
+/** Clerk's subscription item statuses, in the order an item goes through them. */
+export const SUBSCRIPTION_STATUSES = [
+  "incomplete",
+  "upcoming",
+  "active",
+  "past_due",
+  "canceled",
+  "expired",
+  "ended",
+  "abandoned",
+] as const;
+/** The most past and present subscriptions read for one organization. */
+export const MAX_ENTITLEMENTS = 50;
+export const CLERK_WEBHOOK_PATH = "/clerk-webhook";
+
 /* Web addresses */
 export const SLUG_MIN = 3;
 export const SLUG_MAX = 40;
