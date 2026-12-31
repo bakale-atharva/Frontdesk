@@ -35,6 +35,11 @@ export function formatPrice(priceMinor: number, currency: string): string {
   );
 }
 
+/** A price as customers see it: 0 is "Free". */
+export function priceLabel(priceMinor: number, currency: string): string {
+  return priceMinor === 0 ? "Free" : formatPrice(priceMinor, currency);
+}
+
 /** For a price input: 4500 USD → "45.00". */
 export function minorToMajorInput(priceMinor: number, currency: string): string {
   const digits = currencyDigits(currency);
