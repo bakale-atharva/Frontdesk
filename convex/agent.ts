@@ -108,13 +108,19 @@ export const propose = internalMutation({
     ...requestValidator.fields,
     time: v.string(),
   },
-  returns: v.union(problemValidator, v.null()),
+  returns: v.union(
+    // `timeTaken`: the request was clear, but the time isn't free.
+    problemValidator.extend({ timeTaken: v.boolean() }),
+    v.null(),
+  ),
   handler: async (ctx, { chatId, time, ...request }) => {
     const open = await openChat(ctx, chatId);
-    if (open === null) return closed;
+    if (open === null) return { ...closed, timeTaken: false };
     const { business } = open;
     const found = await resolveRequest(ctx, business, request);
-    if (found.problem !== undefined) return { problem: found.problem };
+    if (found.problem !== undefined) {
+      return { problem: found.problem, timeTaken: false };
+    }
     const [day] = await findSlots(ctx, business, {
       ...found,
       from: request.date,
@@ -127,6 +133,7 @@ export const propose = internalMutation({
     if (!slot) {
       const [free] = freeTimes([day], business.timezone);
       return {
+        timeTaken: true,
         problem: `${time} isn't free on ${namedDay(request.date)}. ${free ? `Free that day: ${free.times.join(", ")}.` : "Nothing is free that day. Call findTimes for other days."}`,
       };
     }
@@ -164,6 +171,8 @@ function bookingTools(ctx: ActionCtx, chatId: Id<"chats">) {
       .nullish()
       .describe("One person's name, exactly as listed. Leave out for anyone."),
   };
+  // Another time is the customer's choice, never the model's.
+  let mustAsk = false;
   return {
     findTimes: createTool({
       description: "Look up the free start times for a service.",
@@ -195,13 +204,21 @@ function bookingTools(ctx: ActionCtx, chatId: Id<"chats">) {
         time: z.string().describe("A free start time, as 24-hour HH:MM."),
       }),
       execute: async (_, { staff, ...input }) => {
+        if (mustAsk) {
+          throw new Error(
+            "Don't offer another time yet. Tell the customer their time isn't free, suggest others, and wait for their answer.",
+          );
+        }
         const failed = await ctx.runMutation(internal.agent.propose, {
           ...input,
           chatId,
           staff: staff ?? null,
         });
         // A thrown error goes back to the model, which can then try again.
-        if (failed) throw new Error(failed.problem);
+        if (failed) {
+          mustAsk = failed.timeTaken;
+          throw new Error(failed.problem);
+        }
         return "The card is on the customer's screen.";
       },
     }),
