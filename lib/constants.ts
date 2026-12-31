@@ -202,6 +202,22 @@ export const BOOKING_HEADINGS: Record<Doc<"bookings">["status"], string> = {
   no_show: "Your {booking} was missed",
 };
 
+/* Booking agent chat */
+/** Session storage: one chat per browser tab and business. */
+export const CHAT_STORAGE_PREFIX = "frontdesk-chat:";
+/** Messages loaded at a time. The agent's searches count as messages too. */
+export const CHAT_PAGE_SIZE = 100;
+/** Tell the customer how many messages are left from here on. */
+export const CHAT_LOW_MESSAGES = 5;
+
+export const CHAT_EXAMPLES = ["What can I book?", "When are you open?"];
+export const CHAT_PROBLEMS = {
+  limit:
+    "The chat has reached its limit for now. You can still book with “Pick a time”.",
+  failed:
+    "Sorry, I couldn't answer that. Try again, or book with “Pick a time”.",
+};
+
 /* Bookings in the dashboard */
 export const STATUS_LABELS: Record<Doc<"bookings">["status"], string> = {
   confirmed: "Confirmed",

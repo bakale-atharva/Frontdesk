@@ -25,10 +25,18 @@ export async function generateMetadata({
   };
 }
 
+async function hasChat(slug: string): Promise<boolean> {
+  const args = { slug, token: "", now: Date.now() };
+  return (await fetchQuery(api.chat.state, args)) !== null;
+}
+
 export default async function Page({ params }: PageProps<"/b/[slug]">) {
   const { slug } = await params;
   await io();
-  const preloaded = await preloadQuery(api.portal.page, { slug });
+  const [preloaded, chat] = await Promise.all([
+    preloadQuery(api.portal.page, { slug }),
+    hasChat(slug),
+  ]);
   if (preloadedQueryResult(preloaded) === null) notFound();
-  return <PortalPage preloaded={preloaded} />;
+  return <PortalPage preloaded={preloaded} hasChat={chat} />;
 }
