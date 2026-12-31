@@ -10,6 +10,7 @@ export type AppErrorCode =
   | "invalid_input"
   | "not_found"
   | "slot_taken"
+  | "chat_unavailable"
   | "rate_limited";
 
 /** An expected failure whose message is safe to show to the user. */

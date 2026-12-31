@@ -100,3 +100,11 @@ export async function publicPage(
     ),
   };
 }
+
+export async function publishedBusiness(ctx: QueryCtx | MutationCtx, slug: string) {
+  const business = await ctx.db
+    .query("businesses")
+    .withIndex("by_slug", (q) => q.eq("slug", slug))
+    .unique();
+  return business?.published ? business : null;
+}

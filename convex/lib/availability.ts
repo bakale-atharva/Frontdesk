@@ -64,6 +64,12 @@ export function dateStringInZone(ms: number, timeZone: string): string {
   return `${local.getFullYear()}-${pad(local.getMonth() + 1)}-${pad(local.getDate())}`;
 }
 
+/** The local 24-hour clock ("09:30") for a UTC instant in a timezone. */
+export function timeStringInZone(ms: number, timeZone: string): string {
+  const local = TZDate.tz(timeZone, ms);
+  return `${pad(local.getHours())}:${pad(local.getMinutes())}`;
+}
+
 /** UTC offset in minutes, positive east of Greenwich. */
 export function timeZoneOffsetMinutes(ms: number, timeZone: string): number {
   return tzOffset(timeZone, new Date(ms));

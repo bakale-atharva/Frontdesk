@@ -3,6 +3,8 @@
 import { usePreloadedQuery, type Preloaded } from "convex/react";
 import type { FunctionReturnType } from "convex/server";
 import Image from "next/image";
+import type { ReactNode } from "react";
+import { BookingChoice } from "@/components/portal/booking-choice";
 import { BookingFlow } from "@/components/portal/booking-flow";
 import { PortalTheme } from "@/components/portal/portal-theme";
 import { Notice } from "@/components/workspace/workspace-gate";
@@ -16,8 +18,10 @@ export type Page = NonNullable<FunctionReturnType<typeof api.portal.page>>;
 
 export function PortalPage({
   preloaded,
+  hasChat,
 }: {
   preloaded: Preloaded<typeof api.portal.page>;
+  hasChat: boolean;
 }) {
   const page = usePreloadedQuery(preloaded);
   // Unpublished while someone has it open.
@@ -28,10 +32,22 @@ export function PortalPage({
       </Notice>
     );
   }
-  return <PortalView page={page} />;
+  return (
+    <PortalView
+      page={page}
+      booking={<BookingChoice page={page} hasChat={hasChat} />}
+    />
+  );
 }
 
-export function PortalView({ page }: { page: Page }) {
+/** Also the dashboard's preview, which never opens the chat. */
+export function PortalView({
+  page,
+  booking = <BookingFlow page={page} />,
+}: {
+  page: Page;
+  booking?: ReactNode;
+}) {
   const { business, logoUrl, coverUrl, services, staff, hours } = page;
   const { content } = business;
   return (
@@ -85,7 +101,7 @@ export function PortalView({ page }: { page: Page }) {
               {business.name} isn&apos;t taking online bookings yet.
             </p>
           ) : (
-            <BookingFlow page={page} />
+            booking
           )}
         </section>
         <aside className="flex flex-col gap-10 px-1 @5xl:pt-2">

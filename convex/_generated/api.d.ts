@@ -8,11 +8,15 @@
  * @module
  */
 
+import type * as agent from "../agent.js";
+import type * as ai_instructions from "../ai/instructions.js";
+import type * as ai_models from "../ai/models.js";
 import type * as availability from "../availability.js";
 import type * as billing from "../billing.js";
 import type * as bookings from "../bookings.js";
 import type * as brand from "../brand.js";
 import type * as businesses from "../businesses.js";
+import type * as chat from "../chat.js";
 import type * as http from "../http.js";
 import type * as lib_auth from "../lib/auth.js";
 import type * as lib_availability from "../lib/availability.js";
@@ -20,6 +24,7 @@ import type * as lib_billing from "../lib/billing.js";
 import type * as lib_bookings from "../lib/bookings.js";
 import type * as lib_brand from "../lib/brand.js";
 import type * as lib_categories from "../lib/categories.js";
+import type * as lib_chats from "../lib/chats.js";
 import type * as lib_constants from "../lib/constants.js";
 import type * as lib_errors from "../lib/errors.js";
 import type * as lib_limits from "../lib/limits.js";
@@ -38,11 +43,15 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  agent: typeof agent;
+  "ai/instructions": typeof ai_instructions;
+  "ai/models": typeof ai_models;
   availability: typeof availability;
   billing: typeof billing;
   bookings: typeof bookings;
   brand: typeof brand;
   businesses: typeof businesses;
+  chat: typeof chat;
   http: typeof http;
   "lib/auth": typeof lib_auth;
   "lib/availability": typeof lib_availability;
@@ -50,6 +59,7 @@ declare const fullApi: ApiFromModules<{
   "lib/bookings": typeof lib_bookings;
   "lib/brand": typeof lib_brand;
   "lib/categories": typeof lib_categories;
+  "lib/chats": typeof lib_chats;
   "lib/constants": typeof lib_constants;
   "lib/errors": typeof lib_errors;
   "lib/limits": typeof lib_limits;
@@ -89,5 +99,6 @@ export declare const internal: FilterApi<
 >;
 
 export declare const components: {
+  agent: import("@convex-dev/agent/_generated/component.js").ComponentApi<"agent">;
   rateLimiter: import("@convex-dev/rate-limiter/_generated/component.js").ComponentApi<"rateLimiter">;
 };

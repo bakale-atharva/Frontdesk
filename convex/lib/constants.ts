@@ -111,6 +111,47 @@ export const SUBSCRIPTION_STATUSES = [
 export const MAX_ENTITLEMENTS = 50;
 export const CLERK_WEBHOOK_PATH = "/clerk-webhook";
 
+/* Booking agent */
+/**
+ * Free models that call tools, tried in this order. `freeModel` refuses any
+ * OpenRouter ID that doesn't end in ":free".
+ */
+export const OPENROUTER_MODELS = [
+  "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "z-ai/glm-5.3:free",
+  "google/gemma-4-31b-it:free",
+];
+/**
+ * Used when OpenRouter fails or its daily limit runs out. Smaller models here
+ * got weekdays wrong when tested, so there is only one.
+ */
+export const NVIDIA_MODELS = ["nvidia/nemotron-3-ultra-550b-a55b"];
+export const NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1";
+/** How long a model may take to start answering before the next one is tried. */
+export const MODEL_START_MS = 15_000;
+/** How long a whole reply may take. */
+export const REPLY_MAX_MS = 90_000;
+/** After this, a reply that never finished no longer blocks the chat. */
+export const REPLY_STALE_MS = 2 * MINUTE_MS;
+/** Model requests in one reply. */
+export const REPLY_MAX_STEPS = 5;
+export const REPLY_MAX_TOKENS = 1000;
+/** Earlier messages, tool calls included, sent with each request. */
+export const REPLY_CONTEXT_MESSAGES = 40;
+export const MAX_CHAT_TEXT_LENGTH = 500;
+export const MAX_CHAT_MESSAGES = 30;
+export const CHATS_PER_BUSINESS_DAY = 60;
+export const CHATS_PER_DAY = 200;
+/** OpenRouter's free models allow 20 requests a minute. */
+export const CHATS_PER_MINUTE = 8;
+/** What models write in place of leaving the person out. */
+export const ANYONE_WORDS = ["", "none", "null", "any", "anyone"];
+/** The most days one search returns, and how far it looks past them. */
+export const AGENT_SEARCH_DAYS = 7;
+export const AGENT_LOOKAHEAD_DAYS = 14;
+/** Dates written out in the instructions, as small models miscount weekdays. */
+export const AGENT_CALENDAR_DAYS = 14;
+
 /* Web addresses */
 export const SLUG_MIN = 3;
 export const SLUG_MAX = 40;

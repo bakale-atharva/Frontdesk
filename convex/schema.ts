@@ -117,6 +117,30 @@ export default defineSchema({
     .index("by_business_start", ["businessId", "startsAt"])
     .index("by_tokenHash", ["tokenHash"]),
 
+  // A customer's conversation with the booking agent. The messages themselves
+  // are in the agent component, under threadId.
+  chats: defineTable({
+    businessId: v.id("businesses"),
+    // SHA-256 of a secret that stays in the customer's browser tab.
+    tokenHash: v.string(),
+    threadId: v.string(),
+    messageCount: v.number(),
+    // When the reply being written was asked for.
+    replyingSince: v.union(v.number(), v.null()),
+    // Why the last message got no reply.
+    problem: v.union(v.literal("limit"), v.literal("failed"), v.null()),
+    // What the agent offered. Only the customer can turn it into a booking.
+    proposal: v.union(
+      v.null(),
+      v.object({
+        serviceId: v.id("services"),
+        // null means anyone who is free.
+        staffId: v.union(v.id("staff"), v.null()),
+        startsAt: v.number(),
+      }),
+    ),
+  }).index("by_tokenHash", ["tokenHash"]),
+
   // What each organization has paid for. Only the Clerk webhook writes here.
   entitlements: defineTable(entitlementValidator)
     .index("by_org_plan", ["orgId", "plan"])
