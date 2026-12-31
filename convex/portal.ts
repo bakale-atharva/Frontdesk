@@ -20,6 +20,7 @@ import {
   publicBusiness,
   publicPage,
   publicPageValidator,
+  publishedBusiness,
 } from "./lib/page";
 import schema from "./schema";
 
@@ -48,14 +49,6 @@ function assertWeek(args: { from: string; now: number }) {
   if (parseDateString(args.from) === null || !Number.isSafeInteger(args.now)) {
     throw appError("invalid_input", "Choose a valid date.");
   }
-}
-
-async function publishedBusiness(ctx: QueryCtx | MutationCtx, slug: string) {
-  const business = await ctx.db
-    .query("businesses")
-    .withIndex("by_slug", (q) => q.eq("slug", slug))
-    .unique();
-  return business?.published ? business : null;
 }
 
 /** null for unknown and unpublished alike, so a draft page isn't revealed. */
