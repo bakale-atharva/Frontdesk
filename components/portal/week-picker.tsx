@@ -65,7 +65,7 @@ export function WeekPicker({
   const labels = slots.map((slot) => formatClockInZone(slot.startsAt, timeZone));
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="@container flex flex-col gap-6">
       <div className="flex items-center justify-between gap-3">
         <p className="font-medium">
           {formatDateString(from, { month: "long", year: "numeric" })}
@@ -96,7 +96,7 @@ export function WeekPicker({
         </div>
       </div>
 
-      <div role="group" aria-label="Day" className="grid grid-cols-7 gap-1 sm:gap-2">
+      <div role="group" aria-label="Day" className="grid grid-cols-7 gap-1 @md:gap-2">
         {dates.map((day) => {
           const count = days?.find((entry) => entry.date === day)?.slots.length;
           const isChosen = day === chosen;
@@ -135,7 +135,7 @@ export function WeekPicker({
         <div
           aria-busy="true"
           aria-label="Loading times"
-          className="grid grid-cols-3 gap-2 sm:grid-cols-4"
+          className="grid grid-cols-3 gap-2 @md:grid-cols-4"
         >
           {Array.from({ length: 8 }, (_, index) => (
             <Skeleton key={index} className="h-12 rounded-(--radius)" />
@@ -163,7 +163,7 @@ export function WeekPicker({
           <div
             role="group"
             aria-label="Start time"
-            className="grid grid-cols-3 gap-2 sm:grid-cols-4"
+            className="grid grid-cols-3 gap-2 @md:grid-cols-4"
           >
             {slots.map(({ startsAt }, index) => {
               const label = labels[index];

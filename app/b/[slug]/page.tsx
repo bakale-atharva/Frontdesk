@@ -15,10 +15,13 @@ export async function generateMetadata({
   await io();
   const page = await fetchQuery(api.portal.page, { slug });
   if (page === null) return { title: "Page not found" };
-  const { name, terms } = page.business;
+  const { name, terms, content } = page.business;
   return {
     title: { absolute: `Book with ${name}` },
-    description: `See free times and book your ${terms.booking.toLowerCase()} with ${name}.`,
+    description:
+      content.tagline ||
+      `See free times and book your ${terms.booking.toLowerCase()} with ${name}.`,
+    openGraph: page.coverUrl ? { images: [page.coverUrl] } : undefined,
   };
 }
 

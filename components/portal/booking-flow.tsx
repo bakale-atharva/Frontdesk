@@ -304,7 +304,7 @@ function Choice({
     <button
       type="button"
       onClick={onClick}
-      className="flex min-h-16 w-full cursor-pointer items-center justify-between gap-5 rounded-(--radius) border px-4 py-3.5 text-left transition-colors outline-none hover:border-border-strong hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring sm:px-5"
+      className="flex min-h-16 w-full cursor-pointer items-center justify-between gap-5 rounded-(--radius) border px-4 py-3.5 text-left transition-colors outline-none hover:border-border-strong hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring @2xl:px-5"
     >
       {children}
     </button>
@@ -374,7 +374,7 @@ function DetailsForm({
   return (
     <form onSubmit={submit}>
       <FieldGroup className="gap-6">
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className="grid gap-6 @2xl:grid-cols-2">
           <Field>
             <FieldLabel htmlFor="customer-name">Name</FieldLabel>
             <Input
@@ -427,7 +427,7 @@ function DetailsForm({
           type="submit"
           size="lg"
           disabled={status !== "idle"}
-          className="w-full border-border-strong sm:w-auto sm:self-start"
+          className="w-full border-border-strong @2xl:w-auto @2xl:self-start"
         >
           {status === "idle" ? `Confirm ${bookingWord.toLowerCase()}` : "Confirming…"}
         </Button>

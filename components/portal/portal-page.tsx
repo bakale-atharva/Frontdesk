@@ -2,14 +2,17 @@
 
 import { usePreloadedQuery, type Preloaded } from "convex/react";
 import type { FunctionReturnType } from "convex/server";
+import Image from "next/image";
 import { BookingFlow } from "@/components/portal/booking-flow";
 import { PortalTheme } from "@/components/portal/portal-theme";
 import { Notice } from "@/components/workspace/workspace-gate";
 import type { api } from "@/convex/_generated/api";
+import type { Content } from "@/convex/lib/brand";
 import { WEEKDAY_NAMES, WEEKDAY_ORDER } from "@/convex/lib/constants";
-import { formatClock } from "@/lib/format";
+import { formatClock, phoneLink } from "@/lib/format";
+import { cn } from "@/lib/utils";
 
-type Page = NonNullable<FunctionReturnType<typeof api.portal.page>>;
+export type Page = NonNullable<FunctionReturnType<typeof api.portal.page>>;
 
 export function PortalPage({
   preloaded,
@@ -29,20 +32,53 @@ export function PortalPage({
 }
 
 export function PortalView({ page }: { page: Page }) {
-  const { business, services, staff, hours } = page;
+  const { business, logoUrl, coverUrl, services, staff, hours } = page;
+  const { content } = business;
   return (
     <PortalTheme theme={business.theme} className="flex flex-1 flex-col">
+      {coverUrl && (
+        <Image
+          src={coverUrl}
+          alt=""
+          width={1600}
+          height={600}
+          preload
+          sizes="100vw"
+          className="h-44 w-full bg-muted object-cover @2xl:h-72 @5xl:h-96"
+        />
+      )}
       <header className="bg-primary text-primary-foreground">
-        <div className="mx-auto w-full max-w-6xl px-5 pt-14 pb-10 sm:px-8 sm:pt-24 sm:pb-14">
-          <h1 className="text-4xl leading-[1.05] font-semibold tracking-tight text-balance break-words sm:text-6xl">
-            {business.name}
-          </h1>
+        <div
+          className={cn(
+            "mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 pb-10 @2xl:px-8 @2xl:pb-14",
+            coverUrl ? "pt-8 @2xl:pt-12" : "pt-14 @2xl:pt-24",
+          )}
+        >
+          {logoUrl && (
+            <Image
+              src={logoUrl}
+              alt=""
+              width={96}
+              height={96}
+              className="size-20 rounded-[min(var(--radius),1.375rem)] bg-card object-contain @2xl:size-24"
+            />
+          )}
+          <div className="flex flex-col gap-4">
+            <h1 className="text-4xl leading-[1.05] font-semibold tracking-tight text-balance break-words @2xl:text-6xl">
+              {business.name}
+            </h1>
+            {content.tagline !== "" && (
+              <p className="max-w-[45ch] text-lg text-pretty break-words @2xl:text-xl">
+                {content.tagline}
+              </p>
+            )}
+          </div>
         </div>
       </header>
-      <main className="mx-auto grid w-full max-w-6xl flex-1 gap-10 px-4 py-8 sm:px-8 sm:py-12 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-16">
+      <main className="mx-auto grid w-full max-w-6xl flex-1 gap-10 px-4 py-8 @2xl:px-8 @2xl:py-12 @5xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] @5xl:gap-16">
         <section
           aria-label={`Book your ${business.terms.booking.toLowerCase()}`}
-          className="self-start rounded-[min(var(--radius),1.375rem)] border bg-card p-5 sm:p-8"
+          className="self-start rounded-[min(var(--radius),1.375rem)] border bg-card p-5 @2xl:p-8"
         >
           {services.length === 0 ? (
             <p className="text-muted-foreground">
@@ -52,15 +88,51 @@ export function PortalView({ page }: { page: Page }) {
             <BookingFlow page={page} />
           )}
         </section>
-        <aside className="flex flex-col gap-10 px-1 lg:pt-2">
+        <aside className="flex flex-col gap-10 px-1 @5xl:pt-2">
+          {content.about !== "" && (
+            <section className="flex flex-col gap-4">
+              <h2 className="text-lg font-semibold tracking-tight">About</h2>
+              <p className="leading-relaxed text-pretty break-words whitespace-pre-line">
+                {content.about}
+              </p>
+            </section>
+          )}
+          <Contact content={content} />
           <Hours hours={hours} />
           <Team title={business.terms.staffPlural} staff={staff} />
         </aside>
       </main>
-      <footer className="mx-auto w-full max-w-6xl px-5 pb-10 text-sm text-muted-foreground sm:px-8">
+      <footer className="mx-auto w-full max-w-6xl px-5 pb-10 text-sm text-muted-foreground @2xl:px-8">
         Bookings by Frontdesk
       </footer>
     </PortalTheme>
+  );
+}
+
+function Contact({ content }: { content: Content }) {
+  const { phone, email, address } = content;
+  if (phone === "" && email === "" && address === "") return null;
+  const link =
+    "self-start underline decoration-border-strong underline-offset-4 break-all hover:decoration-current";
+  return (
+    <section className="flex flex-col gap-4">
+      <h2 className="text-lg font-semibold tracking-tight">Contact</h2>
+      <address className="flex flex-col gap-2.5 not-italic">
+        {phone !== "" && (
+          <a href={phoneLink(phone)} className={link}>
+            {phone}
+          </a>
+        )}
+        {email !== "" && (
+          <a href={`mailto:${email}`} className={link}>
+            {email}
+          </a>
+        )}
+        {address !== "" && (
+          <p className="break-words whitespace-pre-line">{address}</p>
+        )}
+      </address>
+    </section>
   );
 }
 
