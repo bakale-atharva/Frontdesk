@@ -9,6 +9,7 @@
  */
 
 import type * as availability from "../availability.js";
+import type * as bookings from "../bookings.js";
 import type * as businesses from "../businesses.js";
 import type * as lib_auth from "../lib/auth.js";
 import type * as lib_availability from "../lib/availability.js";
@@ -32,6 +33,7 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   availability: typeof availability;
+  bookings: typeof bookings;
   businesses: typeof businesses;
   "lib/auth": typeof lib_auth;
   "lib/availability": typeof lib_availability;

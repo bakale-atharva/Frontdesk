@@ -1,3 +1,4 @@
+import { v, type Infer } from "convex/values";
 import type { Doc, Id } from "../_generated/dataModel";
 import type { MutationCtx, QueryCtx } from "../_generated/server";
 import {
@@ -60,6 +61,42 @@ export function dayBounds(timeZone: string, date: string) {
   };
 }
 
+/** A business's bookings that start in [startsAt, endsAt), in time order. */
+export async function bookingsBetween(
+  ctx: QueryCtx | MutationCtx,
+  businessId: Id<"businesses">,
+  startsAt: number,
+  endsAt: number,
+) {
+  return await ctx.db
+    .query("bookings")
+    .withIndex("by_business_start", (q) =>
+      q
+        .eq("businessId", businessId)
+        .gte("startsAt", startsAt)
+        .lt("startsAt", endsAt),
+    )
+    .collect();
+}
+
+/** Time off that touches [startsAt, endsAt). */
+export async function timeOffBetween(
+  ctx: QueryCtx | MutationCtx,
+  businessId: Id<"businesses">,
+  window: { startsAt: number; endsAt: number },
+) {
+  const rows = await ctx.db
+    .query("timeOff")
+    .withIndex("by_business_start", (q) =>
+      q
+        .eq("businessId", businessId)
+        .gte("startsAt", window.startsAt - MAX_TIME_OFF_MS)
+        .lt("startsAt", window.endsAt),
+    )
+    .collect();
+  return rows.filter((row) => row.endsAt > window.startsAt);
+}
+
 /** Every booking that isn't cancelled and may block time in the window. */
 async function blockingBookings(
   ctx: QueryCtx | MutationCtx,
@@ -117,15 +154,10 @@ export async function findSlots(
       .query("weeklyHours")
       .withIndex("by_business", (q) => q.eq("businessId", business._id))
       .collect(),
-    ctx.db
-      .query("timeOff")
-      .withIndex("by_business_start", (q) =>
-        q
-          .eq("businessId", business._id)
-          .gte("startsAt", window.startsAt - MAX_TIME_OFF_MS)
-          .lt("startsAt", window.endsAt + MAX_BLOCK_MS),
-      )
-      .collect(),
+    timeOffBetween(ctx, business._id, {
+      startsAt: window.startsAt,
+      endsAt: window.endsAt + MAX_BLOCK_MS,
+    }),
   ]);
   const assigned = new Set(assignments.map((row) => row.staffId));
   const eligible = staff.filter(
@@ -155,6 +187,23 @@ export async function findSlots(
       date,
       now,
     ),
+  }));
+}
+
+/** Only the times, without who is free. */
+export const slotDaysValidator = v.array(
+  v.object({
+    date: v.string(),
+    slots: v.array(v.object({ startsAt: v.number(), endsAt: v.number() })),
+  }),
+);
+
+export function slotTimes(
+  days: Awaited<ReturnType<typeof findSlots>>,
+): Infer<typeof slotDaysValidator> {
+  return days.map(({ date, slots }) => ({
+    date,
+    slots: slots.map(({ startsAt, endsAt }) => ({ startsAt, endsAt })),
   }));
 }
 

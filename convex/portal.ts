@@ -11,6 +11,8 @@ import {
   findSlots,
   moveBooking,
   ownedService,
+  slotDaysValidator,
+  slotTimes,
 } from "./lib/bookings";
 import { MINUTE_MS, SLOT_DAYS } from "./lib/constants";
 import { appError } from "./lib/errors";
@@ -49,25 +51,11 @@ const publicBooking = schema.tables.bookings.validator.pick(
   "status",
 );
 
-const publicDays = v.array(
-  v.object({
-    date: v.string(),
-    slots: v.array(v.object({ startsAt: v.number(), endsAt: v.number() })),
-  }),
-);
-
 const weekArgs = {
   from: v.string(),
   /** Only decides what is shown. Booking uses the server's own clock. */
   now: v.number(),
 };
-
-function publicSlots(days: Awaited<ReturnType<typeof findSlots>>) {
-  return days.map(({ date, slots }) => ({
-    date,
-    slots: slots.map(({ startsAt, endsAt }) => ({ startsAt, endsAt })),
-  }));
-}
 
 function assertWeek(args: { from: string; now: number }) {
   if (parseDateString(args.from) === null || !Number.isSafeInteger(args.now)) {
@@ -169,7 +157,7 @@ export const slots = query({
     staffId: v.union(v.id("staff"), v.null()),
     ...weekArgs,
   },
-  returns: publicDays,
+  returns: slotDaysValidator,
   handler: async (ctx, args) => {
     assertWeek(args);
     const business = await publishedBusiness(ctx, args.slug);
@@ -177,7 +165,7 @@ export const slots = query({
       throw appError("not_found", "This page isn't taking bookings.");
     }
     const service = await ownedService(ctx, business, args.serviceId);
-    return publicSlots(
+    return slotTimes(
       await findSlots(ctx, business, {
         service,
         staffId: args.staffId,
@@ -280,12 +268,12 @@ export const booking = query({
 
 export const moveSlots = query({
   args: { ...linkArgs, ...weekArgs },
-  returns: publicDays,
+  returns: slotDaysValidator,
   handler: async (ctx, args) => {
     assertWeek(args);
     const found = await linkedBooking(ctx, args);
     if (found === null || found.booking.status !== "confirmed") return [];
-    return publicSlots(
+    return slotTimes(
       await findMoveSlots(ctx, found.business, found.booking, {
         from: args.from,
         days: SLOT_DAYS,
