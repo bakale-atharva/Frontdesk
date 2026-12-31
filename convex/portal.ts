@@ -1,8 +1,7 @@
 import { v } from "convex/values";
-import type { Doc } from "./_generated/dataModel";
 import type { MutationCtx, QueryCtx } from "./_generated/server";
 import { mutation, query } from "./_generated/server";
-import { mergeRanges, parseDateString } from "./lib/availability";
+import { parseDateString } from "./lib/availability";
 import {
   assertConfirmed,
   bookingByToken,
@@ -16,30 +15,18 @@ import {
 } from "./lib/bookings";
 import { MINUTE_MS, SLOT_DAYS } from "./lib/constants";
 import { appError } from "./lib/errors";
+import {
+  pickBusiness,
+  publicBusiness,
+  publicPage,
+  publicPageValidator,
+} from "./lib/page";
 import schema from "./schema";
 
 /*
  * Everything here is open to anonymous visitors. Return only the fields named
  * in these validators, never a whole document.
  */
-const publicBusiness = schema.tables.businesses.validator.pick(
-  "name",
-  "slug",
-  "timezone",
-  "currency",
-  "terms",
-  "rules",
-  "theme",
-);
-
-const publicService = schema.tables.services.validator
-  .pick("name", "description", "durationMin", "priceMinor")
-  .extend({ _id: v.id("services") });
-
-const publicStaff = schema.tables.staff.validator
-  .pick("name", "title", "bio")
-  .extend({ _id: v.id("staff"), serviceIds: v.array(v.id("services")) });
-
 const publicBooking = schema.tables.bookings.validator.pick(
   "serviceName",
   "staffName",
@@ -71,81 +58,13 @@ async function publishedBusiness(ctx: QueryCtx | MutationCtx, slug: string) {
   return business?.published ? business : null;
 }
 
-function pickBusiness(business: Doc<"businesses">) {
-  const { name, slug, timezone, currency, terms, rules, theme } = business;
-  return { name, slug, timezone, currency, terms, rules, theme };
-}
-
 /** null for unknown and unpublished alike, so a draft page isn't revealed. */
 export const page = query({
   args: { slug: v.string() },
-  returns: v.union(
-    v.null(),
-    v.object({
-      business: publicBusiness,
-      services: v.array(publicService),
-      staff: v.array(publicStaff),
-      hours: v.array(
-        schema.tables.weeklyHours.validator.pick(
-          "weekday",
-          "startMin",
-          "endMin",
-        ),
-      ),
-    }),
-  ),
+  returns: v.union(v.null(), publicPageValidator),
   handler: async (ctx, args) => {
     const business = await publishedBusiness(ctx, args.slug);
-    if (business === null) return null;
-    const [services, staff, assignments, weeklyHours] = await Promise.all([
-      ctx.db
-        .query("services")
-        .withIndex("by_business", (q) => q.eq("businessId", business._id))
-        .collect(),
-      ctx.db
-        .query("staff")
-        .withIndex("by_business", (q) => q.eq("businessId", business._id))
-        .collect(),
-      ctx.db
-        .query("staffServices")
-        .withIndex("by_business", (q) => q.eq("businessId", business._id))
-        .collect(),
-      ctx.db
-        .query("weeklyHours")
-        .withIndex("by_business", (q) => q.eq("businessId", business._id))
-        .collect(),
-    ]);
-    const activeStaff = staff.filter((person) => person.active);
-    const activeIds = new Set(activeStaff.map((person) => person._id));
-    const offered = new Set(
-      assignments
-        .filter((row) => activeIds.has(row.staffId))
-        .map((row) => row.serviceId),
-    );
-    return {
-      business: pickBusiness(business),
-      services: services
-        .filter((service) => service.active && offered.has(service._id))
-        .map(({ _id, name, description, durationMin, priceMinor }) => ({
-          _id,
-          name,
-          description,
-          durationMin,
-          priceMinor,
-        })),
-      staff: activeStaff.map(({ _id, name, title, bio }) => ({
-        _id,
-        name,
-        title,
-        bio,
-        serviceIds: assignments
-          .filter((row) => row.staffId === _id)
-          .map((row) => row.serviceId),
-      })),
-      hours: mergeRanges(
-        weeklyHours.filter((range) => activeIds.has(range.staffId)),
-      ),
-    };
+    return business && (await publicPage(ctx, business));
   },
 });
 

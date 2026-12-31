@@ -1,5 +1,6 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
+import { contentValidator } from "./lib/brand";
 import {
   categoryValidator,
   termsValidator,
@@ -19,6 +20,10 @@ export default defineSchema({
     terms: termsValidator,
     rules: rulesValidator,
     theme: themeValidator,
+    // Unset until the business first saves its page.
+    content: v.optional(contentValidator),
+    logoId: v.optional(v.id("_storage")),
+    coverId: v.optional(v.id("_storage")),
     published: v.boolean(),
   })
     .index("by_orgId", ["orgId"])
