@@ -12,12 +12,15 @@ import type * as availability from "../availability.js";
 import type * as businesses from "../businesses.js";
 import type * as lib_auth from "../lib/auth.js";
 import type * as lib_availability from "../lib/availability.js";
+import type * as lib_bookings from "../lib/bookings.js";
 import type * as lib_categories from "../lib/categories.js";
 import type * as lib_constants from "../lib/constants.js";
 import type * as lib_errors from "../lib/errors.js";
+import type * as lib_limits from "../lib/limits.js";
 import type * as lib_locale from "../lib/locale.js";
 import type * as lib_rules from "../lib/rules.js";
 import type * as lib_slug from "../lib/slug.js";
+import type * as portal from "../portal.js";
 import type * as services from "../services.js";
 import type * as team from "../team.js";
 
@@ -32,12 +35,15 @@ declare const fullApi: ApiFromModules<{
   businesses: typeof businesses;
   "lib/auth": typeof lib_auth;
   "lib/availability": typeof lib_availability;
+  "lib/bookings": typeof lib_bookings;
   "lib/categories": typeof lib_categories;
   "lib/constants": typeof lib_constants;
   "lib/errors": typeof lib_errors;
+  "lib/limits": typeof lib_limits;
   "lib/locale": typeof lib_locale;
   "lib/rules": typeof lib_rules;
   "lib/slug": typeof lib_slug;
+  portal: typeof portal;
   services: typeof services;
   team: typeof team;
 }>;
@@ -68,4 +74,6 @@ export declare const internal: FilterApi<
   FunctionReference<any, "internal">
 >;
 
-export declare const components: {};
+export declare const components: {
+  rateLimiter: import("@convex-dev/rate-limiter/_generated/component.js").ComponentApi<"rateLimiter">;
+};

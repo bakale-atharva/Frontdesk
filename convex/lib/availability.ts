@@ -1,5 +1,5 @@
 import { TZDate, tzOffset } from "@date-fns/tz";
-import type { Doc, Id } from "../_generated/dataModel";
+import type { Doc } from "../_generated/dataModel";
 import {
   DATE_PATTERN,
   DAY_MINUTES,
@@ -219,6 +219,39 @@ function mergeIntervals(intervals: Interval[]): Interval[] {
   return merged;
 }
 
+/** Joins everyone's ranges into the hours the business is open. */
+export function mergeRanges(ranges: WeeklyRange[]): WeeklyRange[] {
+  const sorted = ranges
+    .map(({ weekday, startMin, endMin }) => ({ weekday, startMin, endMin }))
+    .sort((a, b) => a.weekday - b.weekday || a.startMin - b.startMin);
+  const merged: WeeklyRange[] = [];
+  for (const range of sorted) {
+    const last = merged[merged.length - 1];
+    if (last?.weekday === range.weekday && range.startMin <= last.endMin) {
+      last.endMin = Math.max(last.endMin, range.endMin);
+    } else {
+      merged.push(range);
+    }
+  }
+  return merged;
+}
+
+/** Each step of the local day, as UTC. A repeated hour counts twice. */
+function wallTimesOfDay(timeZone: string, date: CalendarDate, step: number) {
+  const times: number[] = [];
+  for (let minute = 0; minute < DAY_MINUTES; minute += step) {
+    times.push(
+      ...exactWallOccurrences(
+        timeZone,
+        date,
+        Math.floor(minute / 60),
+        minute % 60,
+      ),
+    );
+  }
+  return times;
+}
+
 /**
  * Pure slot engine. Working hours in the business's timezone, minus time off
  * and busy bookings (with buffers), then notice and book-ahead limits.
@@ -228,12 +261,12 @@ export function slotsForDay(
   input: {
     timeZone: string;
     rules: BookingRules;
-    service: Doc<"services">;
+    service: Pick<Doc<"services">, "durationMin" | "bufferMin">;
     staff: Doc<"staff">[];
     weeklyHours: Doc<"weeklyHours">[];
     timeOff: Doc<"timeOff">[];
     /** Bookings. `blockedUntil` includes the service buffer. */
-    busy: { staffId: Id<"staff">; startsAt: number; blockedUntil: number }[];
+    busy: Pick<Doc<"bookings">, "staffId" | "startsAt" | "blockedUntil">[];
   },
   dateString: string,
   now: number,
@@ -258,6 +291,8 @@ export function slotsForDay(
   const earliest = now + input.rules.minNoticeMin * MINUTE_MS;
   const latest = now + input.rules.maxAdvanceDays * DAY_MS;
   const byStart = new Map<number, Doc<"staff">[]>();
+  // The same for everyone, and slow to work out, so only once and if needed.
+  let candidates: number[] | null = null;
 
   for (const person of input.staff) {
     const staffId = person._id;
@@ -287,39 +322,22 @@ export function slotsForDay(
     const busy = input.busy.filter((range) => range.staffId === staffId);
     const starts = new Set<number>();
 
-    for (let minute = 0; minute < DAY_MINUTES; minute += step) {
-      const occurrences = exactWallOccurrences(
-        input.timeZone,
-        date,
-        Math.floor(minute / 60),
-        minute % 60,
+    candidates ??= wallTimesOfDay(input.timeZone, date, step).filter(
+      (start) => start >= earliest && start <= latest,
+    );
+    for (const start of candidates) {
+      const end = start + durationMs;
+      const worksThen = intervals.some(
+        (interval) => interval.startsAt <= start && end <= interval.endsAt,
       );
-      for (const start of occurrences) {
-        if (start < earliest || start > latest) continue;
-        const end = start + durationMs;
-        if (
-          !intervals.some(
-            (interval) => interval.startsAt <= start && end <= interval.endsAt,
-          )
-        ) {
-          continue;
-        }
-        if (
-          off.some((range) => start < range.endsAt && end > range.startsAt)
-        ) {
-          continue;
-        }
-        const blockedEnd = end + bufferMs;
-        if (
-          busy.some(
-            (range) =>
-              start < range.blockedUntil && blockedEnd > range.startsAt,
-          )
-        ) {
-          continue;
-        }
-        starts.add(start);
-      }
+      const isOff = off.some(
+        (range) => start < range.endsAt && end > range.startsAt,
+      );
+      const isBusy = busy.some(
+        (range) =>
+          start < range.blockedUntil && end + bufferMs > range.startsAt,
+      );
+      if (worksThen && !isOff && !isBusy) starts.add(start);
     }
 
     for (const start of starts) {

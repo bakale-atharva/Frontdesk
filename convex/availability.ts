@@ -3,11 +3,8 @@ import type { Id } from "./_generated/dataModel";
 import type { MutationCtx } from "./_generated/server";
 import { mutation, query } from "./_generated/server";
 import { requireBusiness } from "./lib/auth";
-import {
-  parseDateString,
-  slotsForDay,
-  weeklyRangesProblem,
-} from "./lib/availability";
+import { parseDateString, weeklyRangesProblem } from "./lib/availability";
+import { findSlots } from "./lib/bookings";
 import { MAX_TIME_OFF_MS, MAX_TIME_OFF_REASON_LENGTH } from "./lib/constants";
 import { appError } from "./lib/errors";
 import schema from "./schema";
@@ -135,7 +132,7 @@ export const removeTimeOff = mutation({
   },
 });
 
-/** Dashboard preview: the real slot engine for one day, with no bookings yet. */
+/** Dashboard preview: the times customers would see on one day. */
 export const preview = query({
   args: {
     date: v.string(),
@@ -158,52 +155,19 @@ export const preview = query({
     if (service === null || service.businessId !== business._id) {
       throw appError("not_found", "That service no longer exists.");
     }
-    const staff = await ctx.db
-      .query("staff")
-      .withIndex("by_business", (q) => q.eq("businessId", business._id))
-      .collect();
-    const assignments = await ctx.db
-      .query("staffServices")
-      .withIndex("by_service", (q) => q.eq("serviceId", service._id))
-      .collect();
-    const assigned = new Set(assignments.map((row) => row.staffId));
-    if (
-      args.staffId !== null &&
-      !staff.some((person) => person._id === args.staffId)
-    ) {
-      throw appError("not_found", "That team member no longer exists.");
+    if (args.staffId !== null) {
+      const person = await ctx.db.get("staff", args.staffId);
+      if (person === null || person.businessId !== business._id) {
+        throw appError("not_found", "That team member no longer exists.");
+      }
     }
-    const eligible = staff.filter(
-      (person) =>
-        person.active &&
-        assigned.has(person._id) &&
-        (args.staffId === null || person._id === args.staffId),
-    );
-    if (eligible.length === 0) return [];
-
-    const [weeklyHours, timeOff] = await Promise.all([
-      ctx.db
-        .query("weeklyHours")
-        .withIndex("by_business", (q) => q.eq("businessId", business._id))
-        .collect(),
-      ctx.db
-        .query("timeOff")
-        .withIndex("by_business_start", (q) => q.eq("businessId", business._id))
-        .collect(),
-    ]);
-    return slotsForDay(
-      {
-        timeZone: business.timezone,
-        rules: business.rules,
-        service,
-        staff: eligible,
-        weeklyHours,
-        timeOff,
-        // Phase 3 adds confirmed bookings here as blocked intervals.
-        busy: [],
-      },
-      args.date,
-      Date.now(),
-    );
+    const [day] = await findSlots(ctx, business, {
+      service,
+      staffId: args.staffId,
+      from: args.date,
+      days: 1,
+      now: Date.now(),
+    });
+    return day.slots;
   },
 });

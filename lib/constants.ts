@@ -111,6 +111,17 @@ export const THEME_FONT: Record<Doc<"businesses">["theme"]["font"], string> = {
   rounded: "ui-rounded, 'Arial Rounded MT Bold', var(--font-geist-sans)",
 };
 
+export const THEME_SURFACE: Record<
+  Doc<"businesses">["theme"]["mode"],
+  { background: string; card: string; text: string }
+> = {
+  light: { background: "#f7f7f5", card: "#ffffff", text: "#1b1b1b" },
+  dark: { background: "#121110", card: "#1c1a18", text: "#f4f2ee" },
+};
+
+/** Times shown on the booking page refresh this often as notice runs out. */
+export const CLOCK_STEP_MS = 60_000;
+
 /** Shown where the booking page preview is only a picture. */
 export const EXAMPLE_TIMES = [
   { startMin: 570, taken: false },
@@ -129,6 +140,14 @@ export const EXAMPLE_SCHEDULE = [
   { id: "d", staff: 1, startMin: 720, durationMin: 60, title: "Blow-dry", fresh: true },
   { id: "e", staff: 0, startMin: 780, durationMin: 60, title: "Workshop" },
 ];
+
+/* Customer's booking page. `{booking}` is the business's own word. */
+export const BOOKING_HEADINGS: Record<Doc<"bookings">["status"], string> = {
+  confirmed: "Your {booking} is booked",
+  cancelled: "Your {booking} is cancelled",
+  completed: "Thanks for your visit",
+  no_show: "Your {booking} was missed",
+};
 
 /* Landing page demo */
 export const DEMO_OFFERED_TIMES = [630, 660, 690, 720, 750, 780];
