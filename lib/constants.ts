@@ -1,5 +1,6 @@
 import {
   CalendarClock,
+  CalendarDays,
   LayoutDashboard,
   Scissors,
   Settings,
@@ -13,6 +14,7 @@ export const MOBILE_QUERY = "(max-width: 767px)";
 
 export const NAVIGATION = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
+  { href: "/dashboard/schedule", label: "Schedule", icon: CalendarDays },
   { href: "/dashboard/services", label: "Services", icon: Scissors },
   { href: "/dashboard/team", label: "Team", icon: Users },
   {
@@ -97,6 +99,8 @@ export const STANDARD_DAY = { startMin: 9 * 60, endMin: 17 * 60 };
 
 /* Schedule and booking page previews */
 export const SCHEDULE_HOUR_REM = 4.5;
+/** Narrower than this, the dashboard's schedule scrolls sideways. */
+export const SCHEDULE_COLUMN_REM = 9;
 
 export const THEME_RADIUS: Record<Doc<"businesses">["theme"]["radius"], string> =
   {
@@ -148,6 +152,24 @@ export const BOOKING_HEADINGS: Record<Doc<"bookings">["status"], string> = {
   completed: "Thanks for your visit",
   no_show: "Your {booking} was missed",
 };
+
+/* Bookings in the dashboard */
+export const STATUS_LABELS: Record<Doc<"bookings">["status"], string> = {
+  confirmed: "Confirmed",
+  cancelled: "Cancelled",
+  completed: "Completed",
+  no_show: "No-show",
+};
+
+export const SOURCE_LABELS: Record<Doc<"bookings">["source"], string> = {
+  portal: "Booking page",
+  agent: "Booking agent",
+};
+
+export const SCHEDULE_VIEWS = [
+  { value: "day", label: "Day" },
+  { value: "week", label: "Week" },
+] as const;
 
 /* Landing page demo */
 export const DEMO_OFFERED_TIMES = [630, 660, 690, 720, 750, 780];

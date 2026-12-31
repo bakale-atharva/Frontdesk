@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import type { SampleService, Terms, Theme } from "@/convex/lib/categories";
 import { readableText } from "@/lib/color";
 import { EXAMPLE_TIMES, THEME_FONT, THEME_RADIUS } from "@/lib/constants";
-import { formatTime } from "@/lib/format";
+import { formatClock } from "@/lib/format";
 
 export type PreviewTime = { startMin: number; taken: boolean };
 
@@ -93,7 +93,7 @@ export function BookingPagePreview({
       >
         {(interaction?.times ?? EXAMPLE_TIMES).map(({ startMin, taken }) => {
           const picked = startMin === time;
-          const label = formatTime(startMin);
+          const label = formatClock(startMin);
           return (
             <button
               key={startMin}
@@ -124,7 +124,7 @@ export function BookingPagePreview({
       >
         {time === null
           ? "Pick a time"
-          : `Book ${services[service].name} at ${formatTime(time)}`}
+          : `Book ${services[service].name} at ${formatClock(time)}`}
       </button>
       {interaction && (
         <p aria-live="polite" className="-mt-3 -mb-2 min-h-5 text-sm opacity-85">

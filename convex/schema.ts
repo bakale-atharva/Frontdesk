@@ -107,6 +107,7 @@ export default defineSchema({
     tokenHash: v.string(),
   })
     .index("by_staff_start", ["staffId", "startsAt"])
+    .index("by_business", ["businessId"])
     .index("by_business_start", ["businessId", "startsAt"])
     .index("by_tokenHash", ["tokenHash"]),
 });

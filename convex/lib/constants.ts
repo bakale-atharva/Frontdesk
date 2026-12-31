@@ -57,6 +57,11 @@ export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const BOOKING_TOKEN_PATTERN = /^[A-Za-z0-9_-]{43}$/;
 /** Days of times sent at once. */
 export const SLOT_DAYS = 7;
+/** The most days the dashboard schedule loads at once. */
+export const MAX_SCHEDULE_DAYS = 7;
+/** How far back the overview counts bookings by where they came from. */
+export const SOURCE_SPLIT_DAYS = 30;
+export const SOURCE_SPLIT_LIMIT = 1000;
 
 /* Booking rules */
 export const DEFAULT_RULES: BookingRules = {

@@ -10,7 +10,7 @@ import {
 } from "@/convex/lib/categories";
 import { DEMO_ARRIVAL_MS, DEMO_OFFERED_TIMES } from "@/lib/constants";
 import { DAY_END, DAY_START, EXAMPLE_DAYS } from "@/lib/example-days";
-import { formatTime } from "@/lib/format";
+import { formatClock } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 /** Book on the customer's page and watch it land in the business's day. */
@@ -115,7 +115,7 @@ function Day({
       add(current, toBooking([person, picked, service], true)),
     );
     setTime(null);
-    setMessage(`Booked with ${staff[person]} at ${formatTime(picked)}.`);
+    setMessage(`Booked with ${staff[person]} at ${formatClock(picked)}.`);
   }
 
   return (
