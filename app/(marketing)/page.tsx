@@ -1,12 +1,9 @@
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
 import { BookingWindow } from "@/components/booking-window";
 import { LiveDay } from "@/components/marketing/live-day";
-import { buttonVariants } from "@/components/ui/button";
+import { SetUpLink } from "@/components/marketing/set-up-link";
 import { CATEGORIES, CATEGORY_PRESETS } from "@/convex/lib/categories";
 import { DEFAULT_RULES } from "@/convex/lib/constants";
 import { SETUP_QUESTIONS } from "@/lib/constants";
-import { cn } from "@/lib/utils";
 
 export default function Home() {
   return (
@@ -16,21 +13,6 @@ export default function Home() {
       <Rules />
       <Setup />
     </main>
-  );
-}
-
-function SetUpLink({ className }: { className?: string }) {
-  return (
-    <Link
-      href="/dashboard"
-      className={cn(buttonVariants({ size: "lg" }), "group self-start", className)}
-    >
-      Set up your business
-      <ArrowRight
-        aria-hidden
-        className="transition-transform group-hover:translate-x-0.5"
-      />
-    </Link>
   );
 }
 
