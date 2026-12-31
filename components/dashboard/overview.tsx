@@ -151,6 +151,7 @@ export function Overview() {
               <SourceSplit {...overview.sources} />
             )}
           </Card>
+          <UpgradePrompt now={now} />
         </div>
       </div>
       {sheet}
@@ -218,6 +219,27 @@ function SourceSplit({
           : `Booked in the last ${SOURCE_SPLIT_DAYS} days, including any cancelled since.`}
       </p>
     </>
+  );
+}
+
+/** Shown to admins of businesses without the booking agent. */
+function UpgradePrompt({ now }: { now: number }) {
+  const { isAdmin } = useWorkspace();
+  const plan = useQuery(api.billing.current, { now });
+  if (!isAdmin || plan === undefined || plan.agentBooking) return null;
+  return (
+    <Card title="Let customers book by chat">
+      <p className="text-pretty text-muted-foreground">
+        With Pro, an agent on your booking page answers customers, finds a time
+        and books it.
+      </p>
+      <Link
+        href="/dashboard/billing"
+        className={cn(buttonVariants({ variant: "outline" }), "self-start")}
+      >
+        See Pro
+      </Link>
+    </Card>
   );
 }
 

@@ -1,6 +1,7 @@
 import {
   CalendarClock,
   CalendarDays,
+  CreditCard,
   LayoutDashboard,
   Palette,
   Scissors,
@@ -25,6 +26,7 @@ export const NAVIGATION = [
     icon: CalendarClock,
   },
   { href: "/dashboard/brand", label: "Brand", icon: Palette },
+  { href: "/dashboard/billing", label: "Billing", icon: CreditCard },
   { href: "/dashboard/settings", label: "Settings", icon: Settings },
 ] as const;
 
