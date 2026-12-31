@@ -52,7 +52,7 @@ export function ManageBooking({ slug, token }: { slug: string; token: string }) 
   return <BookingDetails found={found} slug={slug} token={token} />;
 }
 
-function BookingDetails({
+export function BookingDetails({
   found,
   slug,
   token,
@@ -68,6 +68,9 @@ function BookingDetails({
   const [open, setOpen] = useState<"move" | "cancel" | null>(null);
   const startsLocal = formatDateTimeInZone(booking.startsAt, timezone);
   const startsYours = formatDateTimeInZone(booking.startsAt, zone);
+  const contact = [business.content.phone, business.content.email]
+    .filter((value) => value !== "")
+    .join(" or ");
   const confirmed = booking.status === "confirmed";
   const canChange =
     confirmed && now <= booking.startsAt - rules.changeCutoffMin * MINUTE_MS;
@@ -106,7 +109,7 @@ function BookingDetails({
   return (
     <PortalTheme theme={business.theme} className="flex flex-1 flex-col">
       <header className="bg-primary text-primary-foreground">
-        <div className="mx-auto w-full max-w-3xl px-5 py-5 sm:px-8">
+        <div className="mx-auto w-full max-w-3xl px-5 py-5 @2xl:px-8">
           <Link
             href={`/b/${slug}`}
             className="font-semibold break-words underline-offset-4 hover:underline"
@@ -115,9 +118,9 @@ function BookingDetails({
           </Link>
         </div>
       </header>
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-4 py-10 sm:px-8 sm:py-16">
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-4 py-10 @2xl:px-8 @2xl:py-16">
         <div className="flex flex-col gap-3 px-1">
-          <h1 className="text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">
+          <h1 className="text-3xl leading-tight font-semibold tracking-tight text-balance @2xl:text-5xl">
             {BOOKING_HEADINGS[booking.status].replace("{booking}", terms.booking.toLowerCase())}
           </h1>
           <p
@@ -136,9 +139,9 @@ function BookingDetails({
           </p>
         </div>
 
-        {confirmed && <SaveLink />}
+        {confirmed && <SaveLink path={`/b/${slug}/booking/${token}`} />}
 
-        <dl className="rounded-[min(var(--radius),1.375rem)] border bg-card px-5 sm:px-8">
+        <dl className="rounded-[min(var(--radius),1.375rem)] border bg-card px-5 @2xl:px-8">
           {details.map(([label, value]) => (
             <div
               key={label}
@@ -185,7 +188,7 @@ function BookingDetails({
                 ? rules.changeCutoffMin === 0
                   ? "You can change this until it starts."
                   : `You can change this until ${formatMinutes(rules.changeCutoffMin)} before it starts.`
-                : `It's too late to change this online. Please contact ${business.name}.`}
+                : `It's too late to change this online. Please contact ${business.name}${contact === "" ? "" : `: ${contact}`}.`}
             </p>
           </div>
         )}
@@ -222,13 +225,13 @@ function BookingDetails({
   );
 }
 
-function SaveLink() {
+function SaveLink({ path }: { path: string }) {
   const [copied, setCopied] = useState<"yes" | "failed" | null>(null);
   const [link] = useState(() =>
-    typeof window === "undefined" ? "" : window.location.href,
+    typeof window === "undefined" ? path : `${window.location.origin}${path}`,
   );
   return (
-    <section className="flex flex-col gap-4 rounded-[min(var(--radius),1.375rem)] bg-accent p-5 text-accent-foreground sm:p-8">
+    <section className="flex flex-col gap-4 rounded-[min(var(--radius),1.375rem)] bg-accent p-5 text-accent-foreground @2xl:p-8">
       <div className="flex flex-col gap-1.5">
         <h2 className="text-lg font-semibold tracking-tight">Save this link</h2>
         <p className="leading-relaxed text-pretty">
@@ -236,7 +239,7 @@ function SaveLink() {
           your booking, so keep it and don&apos;t share it.
         </p>
       </div>
-      <div className="flex flex-col gap-3 sm:flex-row">
+      <div className="flex flex-col gap-3 @2xl:flex-row">
         <Input
           readOnly
           aria-label="Your private link"
@@ -307,7 +310,7 @@ function Reschedule({
   }
 
   return (
-    <section className="flex flex-col gap-6 rounded-[min(var(--radius),1.375rem)] border bg-card p-5 sm:p-8">
+    <section className="flex flex-col gap-6 rounded-[min(var(--radius),1.375rem)] border bg-card p-5 @2xl:p-8">
       <h2 className="text-xl font-semibold tracking-tight">Pick a new time</h2>
       <WeekPicker
         days={days}
@@ -376,7 +379,7 @@ function CancelBooking({
   }
 
   return (
-    <section className="flex flex-col gap-5 rounded-[min(var(--radius),1.375rem)] border bg-card p-5 sm:p-8">
+    <section className="flex flex-col gap-5 rounded-[min(var(--radius),1.375rem)] border bg-card p-5 @2xl:p-8">
       <div className="flex flex-col gap-1.5">
         <h2 className="text-xl font-semibold tracking-tight">
           Cancel this {word}?

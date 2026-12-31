@@ -138,3 +138,8 @@ export function formatUtcOffset(minutes: number): string {
   const rest = absolute % 60;
   return `UTC${sign}${Math.floor(absolute / 60)}${rest === 0 ? "" : `:${String(rest).padStart(2, "0")}`}`;
 }
+
+/** "+91 98765 43210" → "tel:+919876543210". */
+export function phoneLink(phone: string): string {
+  return `tel:${phone.replace(/[^\d+]/g, "")}`;
+}

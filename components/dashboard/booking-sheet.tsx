@@ -28,6 +28,7 @@ import {
   formatDateTimeInZone,
   formatLongDateInZone,
   formatPrice,
+  phoneLink,
 } from "@/lib/format";
 
 /** One details panel for a page: render `sheet`, call `openBooking`. */
@@ -88,7 +89,7 @@ function BookingDetails({ bookingId }: { bookingId: Id<"bookings"> }) {
           {
             label: "Phone",
             value: customer.phone,
-            href: `tel:${customer.phone.replace(/[^\d+]/g, "")}`,
+            href: phoneLink(customer.phone),
           },
         ]),
     { label: "Booked through", value: SOURCE_LABELS[booking.source] },

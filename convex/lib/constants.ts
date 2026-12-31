@@ -1,3 +1,4 @@
+import type { Content } from "./brand";
 import type { BookingRules } from "./rules";
 
 /* Time */
@@ -73,6 +74,24 @@ export const DEFAULT_RULES: BookingRules = {
 export const SLOT_STEPS: readonly number[] = [5, 10, 15, 20, 30, 60];
 export const MAX_NOTICE_MIN = 14 * DAY_MINUTES;
 export const MAX_ADVANCE_DAYS = 365;
+
+/* Brand */
+export const COLOR_PATTERN = /^#[0-9a-f]{6}$/i;
+export const MAX_TAGLINE_LENGTH = 120;
+export const MAX_ABOUT_LENGTH = 1000;
+export const MAX_ADDRESS_LENGTH = 200;
+/** Together they fit in one function call, which can carry 16 MB. */
+export const IMAGE_LIMITS = {
+  logo: { label: "The logo", maxMb: 1 },
+  cover: { label: "The cover", maxMb: 5 },
+};
+export const EMPTY_CONTENT: Content = {
+  tagline: "",
+  about: "",
+  phone: "",
+  email: "",
+  address: "",
+};
 
 /* Web addresses */
 export const SLUG_MIN = 3;

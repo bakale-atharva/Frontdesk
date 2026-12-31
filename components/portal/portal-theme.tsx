@@ -3,7 +3,11 @@ import type { Theme } from "@/convex/lib/categories";
 import { themeStyle } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
-/** Everything inside uses the business's look, whatever the visitor's system. */
+/**
+ * Everything inside uses the business's look, whatever the visitor's system.
+ * Layouts inside follow this element's width (`@2xl:`), not the window's, so
+ * the dashboard can show the same components in a narrow preview.
+ */
 export function PortalTheme({
   theme,
   className,
@@ -16,7 +20,7 @@ export function PortalTheme({
   return (
     <div
       className={cn(
-        "portal bg-background text-foreground",
+        "portal @container bg-background text-foreground",
         theme.mode === "dark" ? "dark" : "portal-light",
         className,
       )}

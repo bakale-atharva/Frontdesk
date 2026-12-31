@@ -10,15 +10,18 @@
 
 import type * as availability from "../availability.js";
 import type * as bookings from "../bookings.js";
+import type * as brand from "../brand.js";
 import type * as businesses from "../businesses.js";
 import type * as lib_auth from "../lib/auth.js";
 import type * as lib_availability from "../lib/availability.js";
 import type * as lib_bookings from "../lib/bookings.js";
+import type * as lib_brand from "../lib/brand.js";
 import type * as lib_categories from "../lib/categories.js";
 import type * as lib_constants from "../lib/constants.js";
 import type * as lib_errors from "../lib/errors.js";
 import type * as lib_limits from "../lib/limits.js";
 import type * as lib_locale from "../lib/locale.js";
+import type * as lib_page from "../lib/page.js";
 import type * as lib_rules from "../lib/rules.js";
 import type * as lib_slug from "../lib/slug.js";
 import type * as portal from "../portal.js";
@@ -34,15 +37,18 @@ import type {
 declare const fullApi: ApiFromModules<{
   availability: typeof availability;
   bookings: typeof bookings;
+  brand: typeof brand;
   businesses: typeof businesses;
   "lib/auth": typeof lib_auth;
   "lib/availability": typeof lib_availability;
   "lib/bookings": typeof lib_bookings;
+  "lib/brand": typeof lib_brand;
   "lib/categories": typeof lib_categories;
   "lib/constants": typeof lib_constants;
   "lib/errors": typeof lib_errors;
   "lib/limits": typeof lib_limits;
   "lib/locale": typeof lib_locale;
+  "lib/page": typeof lib_page;
   "lib/rules": typeof lib_rules;
   "lib/slug": typeof lib_slug;
   portal: typeof portal;
